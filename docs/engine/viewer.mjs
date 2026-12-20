@@ -172,7 +172,11 @@ export class Viewer {
     gl.vertexAttribIPointer(0, 1, gl.UNSIGNED_INT, 4, 0)
     gl.vertexAttribDivisor(0, 1)
     gl.bindVertexArray(null)
-    if (gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float")) {
+    // A half-float target can accumulate visible rounding error through long
+    // runs of translucent layers. Float32 blending is a separate extension.
+    const color = gl.getExtension("EXT_color_buffer_float")
+    this.full = Boolean(color && gl.getExtension("EXT_float_blend"))
+    if (color || gl.getExtension("EXT_color_buffer_half_float")) {
       this.blit = program(gl, screenVertex, screenFragment)
       this.high = texture(gl)
       this.fbo = gl.createFramebuffer()
@@ -203,7 +207,17 @@ export class Viewer {
     gl.viewport(0, 0, w, h)
     if (this.fbo) {
       gl.bindTexture(gl.TEXTURE_2D, this.high)
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null)
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        this.full ? gl.RGBA32F : gl.RGBA16F,
+        w,
+        h,
+        0,
+        gl.RGBA,
+        this.full ? gl.FLOAT : gl.HALF_FLOAT,
+        null,
+      )
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo)
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.high, 0)
       if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
