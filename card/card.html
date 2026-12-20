@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Splatpost · A 3D postcard</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 40%,#505150 0,#313332 35%,#181a1b 82%);color:#f9f7ef;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+canvas.grab{cursor:grabbing}
+header,footer{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:14px;pointer-events:none}
+header{top:max(4%,env(safe-area-inset-top));font-size:21px;letter-spacing:-.045em;font-weight:700}
+header span{display:flex;align-items:center;gap:10px}
+header span svg{width:33px}
+footer{bottom:max(5%,env(safe-area-inset-bottom));align-items:flex-end}
+h1{margin:0 0 6px;font-size:clamp(21px,3vw,40px);letter-spacing:-.04em;overflow-wrap:anywhere;max-width:min(42vw,460px);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+small{font:11px ui-monospace,monospace;color:#cccac6;letter-spacing:.07em;text-transform:uppercase}
+button{pointer-events:auto;background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;border:0;width:43px;height:43px;border-radius:50%;cursor:pointer;transition:background .14s}
+button:hover,button[aria-pressed=true]{background:#ffffff26}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,canvas:focus-visible{outline:2px solid #ff8155}
+#info,#tools{background:#151719c9;border:1px solid #ffffff30;backdrop-filter:blur(14px)}
+#tools{display:flex;gap:4px;padding:5px;border-radius:30px;pointer-events:auto}
+dialog{max-width:min(430px,92vw);color:inherit;background:#212426;border:1px solid #ffffff20;border-radius:20px;padding:1.8rem;line-height:1.5}
+dialog::backdrop{background:#111b}
+dialog h2{margin:0 0 12px;letter-spacing:-.03em}
+dialog p{color:#cccac6;overflow-wrap:anywhere}
+#close{width:100%;height:42px;background:#f0eee9;color:#1a1d1e;border-radius:12px;font-weight:600}
+#message{position:absolute;top:48%;width:100%;padding:0 12vw;text-align:center;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:700px){footer{bottom:max(3%,env(safe-area-inset-bottom));align-items:center;flex-direction:column;text-align:center;gap:12px}h1{max-width:85vw}header{top:max(3%,env(safe-area-inset-top))}canvas{height:calc(100% - 140px);top:45px}}
+@media(max-height:500px){header{top:8px;font-size:16px}header span svg{width:24px}footer{bottom:8px;align-items:flex-end;flex-direction:row;text-align:left}#tools{gap:0;padding:2px}button{width:35px;height:35px}canvas{top:0;height:100%}h1{font-size:16px}}
+</style>
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="Interactive 3D postcard. Drag to orbit. Use arrow keys to rotate, plus and minus to zoom, Home to reset."></canvas>
+<header><span>__LOGO__ Splatpost</span>
+<button id="info" title="About this postcard" aria-label="About this postcard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1M12 7.5v.2"/></svg></button></header>
+<footer>
+<div><h1 id="name"></h1><small id="count"></small></div>
+<div id="tools">
+<button id="play" title="Auto-rotate" aria-label="Auto-rotate"><svg viewBox="0 0 24 24"><path id="toggle" d="M7 5l11 7-11 7z"/></svg></button>
+<button id="out" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="in" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="points" title="Show points" aria-label="Show points" aria-pressed="false"><svg viewBox="0 0 24 24" stroke-width="3"><path d="M5 5h.5m6.5 0h.5M19 5h.5M5 12h.5m6.5 0h.5m6.5 0h.5M5 19h.5m6.5 0h.5m6.5 0h.5"/></svg></button>
+<button id="home" title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+</div>
+</footer>
+<p role="status" id="message">Opening scene…</p>
+<dialog id="about"><h2>3D postcard</h2><p>Drag to orbit. Pinch or scroll to zoom. Double-click to reset. You can also use the arrow keys, plus, minus and Home.</p>
+<p>Everything needed to view this model is in this file. It contains the learned 3D scene and a WebGL 2 viewer.</p>
+<p id="credit"></p>
+<p>Viewer by Solomon · MIT License<br>github.com/solomonriaz/splatpost</p>
+<form method="dialog"><button id="close">Close</button></form></dialog>
+<script type="application/octet-stream" id="data">__MODEL_DATA__</script>
+<script>__JS__</script>
+</body>
+</html>

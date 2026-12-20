@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Splatpost · A 3D postcard</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 40%,#505150 0,#313332 35%,#181a1b 82%);color:#f9f7ef;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+canvas.grab{cursor:grabbing}
+header,footer{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:14px;pointer-events:none}
+header{top:max(4%,env(safe-area-inset-top));font-size:21px;letter-spacing:-.045em;font-weight:700}
+header span{display:flex;align-items:center;gap:10px}
+header span svg{width:33px}
+footer{bottom:max(5%,env(safe-area-inset-bottom));align-items:flex-end}
+h1{margin:0 0 6px;font-size:clamp(21px,3vw,40px);letter-spacing:-.04em;overflow-wrap:anywhere;max-width:min(42vw,460px);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+small{font:11px ui-monospace,monospace;color:#cccac6;letter-spacing:.07em;text-transform:uppercase}
+button{pointer-events:auto;background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;border:0;width:43px;height:43px;border-radius:50%;cursor:pointer;transition:background .14s}
+button:hover,button[aria-pressed=true]{background:#ffffff26}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,canvas:focus-visible{outline:2px solid #ff8155}
+#info,#tools{background:#151719c9;border:1px solid #ffffff30;backdrop-filter:blur(14px)}
+#tools{display:flex;gap:4px;padding:5px;border-radius:30px;pointer-events:auto}
+dialog{max-width:min(430px,92vw);color:inherit;background:#212426;border:1px solid #ffffff20;border-radius:20px;padding:1.8rem;line-height:1.5}
+dialog::backdrop{background:#111b}
+dialog h2{margin:0 0 12px;letter-spacing:-.03em}
+dialog p{color:#cccac6;overflow-wrap:anywhere}
+#close{width:100%;height:42px;background:#f0eee9;color:#1a1d1e;border-radius:12px;font-weight:600}
+#message{position:absolute;top:48%;width:100%;padding:0 12vw;text-align:center;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:700px){footer{bottom:max(3%,env(safe-area-inset-bottom));align-items:center;flex-direction:column;text-align:center;gap:12px}h1{max-width:85vw}header{top:max(3%,env(safe-area-inset-top))}canvas{height:calc(100% - 140px);top:45px}}
+@media(max-height:500px){header{top:8px;font-size:16px}header span svg{width:24px}footer{bottom:8px;align-items:flex-end;flex-direction:row;text-align:left}#tools{gap:0;padding:2px}button{width:35px;height:35px}canvas{top:0;height:100%}h1{font-size:16px}}
+</style>
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="Interactive 3D postcard. Drag to orbit. Use arrow keys to rotate, plus and minus to zoom, Home to reset."></canvas>
+<header><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none">
+  <rect width="44" height="44" rx="12" fill="#fb522c"/>
+  <g stroke="#fff6e9" stroke-width="2.1" transform="rotate(34 22 22)">
+    <ellipse cx="15.5" cy="22" rx="6.6" ry="13.7"/>
+    <ellipse cx="22" cy="22" rx="6.6" ry="13.7"/>
+    <ellipse cx="28.5" cy="22" rx="6.6" ry="13.7"/>
+  </g>
+</svg> Splatpost</span>
+<button id="info" title="About this postcard" aria-label="About this postcard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5h1M12 7.5v.2"/></svg></button></header>
+<footer>
+<div><h1 id="name"></h1><small id="count"></small></div>
+<div id="tools">
+<button id="play" title="Auto-rotate" aria-label="Auto-rotate"><svg viewBox="0 0 24 24"><path id="toggle" d="M7 5l11 7-11 7z"/></svg></button>
+<button id="out" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="in" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="points" title="Show points" aria-label="Show points" aria-pressed="false"><svg viewBox="0 0 24 24" stroke-width="3"><path d="M5 5h.5m6.5 0h.5M19 5h.5M5 12h.5m6.5 0h.5m6.5 0h.5M5 19h.5m6.5 0h.5m6.5 0h.5"/></svg></button>
+<button id="home" title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+</div>
+</footer>
+<p role="status" id="message">Opening scene…</p>
+<dialog id="about"><h2>3D postcard</h2><p>Drag to orbit. Pinch or scroll to zoom. Double-click to reset. You can also use the arrow keys, plus, minus and Home.</p>
+<p>Everything needed to view this model is in this file. It contains the learned 3D scene and a WebGL 2 viewer.</p>
+<p id="credit"></p>
+<p>Viewer by Solomon · MIT License<br>github.com/solomonriaz/splatpost</p>
+<form method="dialog"><button id="close">Close</button></form></dialog>
+<script type="application/octet-stream" id="data">__MODEL_DATA__</script>
+<script>(()=>{var B="SPOST001",E=40;function y(r,t){if(!r)throw new Error("Postcard: "+t)}function L(r){let{name:t="",credit:e=""}=r??{};return y(typeof t=="string"&&typeof e=="string"&&t.length<=200&&e.length<=2048,"invalid metadata"),{name:t,credit:e}}function O(r,t,e){let i=r&3,o=0;r>>>=2;for(let a=0;a<4;a++){if(a===i)continue;let n=((r&1023)/1023-.5)*Math.SQRT2;t[e+a]=n,o+=n*n,r>>>=10}y(o<=.755,"invalid rotation"),t[e+i]=Math.sqrt(1-o)}function z(r){let t=r instanceof Uint8Array?r:new Uint8Array(r),e=new TextDecoder("utf8",{fatal:!0});y(t.length>=E&&e.decode(t.subarray(0,8))===B,"unsupported file");let i=new DataView(t.buffer,t.byteOffset,t.byteLength),o=i.getUint16(8,!0),a=i.getUint16(10,!0),n=i.getUint32(12,!0);y(a===0||a===1,"unrecognized flags");let h=a?20:17,s=E+n+(a?4608:0);y(o>0&&o<=65535&&n<=8192&&t.length===s+h*o,"inconsistent size");let c=L(JSON.parse(e.decode(t.subarray(E,E+n)))),l=[],v=[];for(let d=0;d<3;d++)l.push(i.getFloat32(16+4*d,!0)),v.push(i.getFloat32(28+4*d,!0)),y(l[d]<=v[d]&&Math.max(Math.abs(l[d]),Math.abs(v[d]))<100,"bad coordinate range");let u=new Float32Array(o*28);for(let d=0;d<o;d++){let f=d*28,x=s+d*h;for(let p=0;p<3;p++){let T=i.getUint16(x+2*p,!0)/65535;u[f+p]=l[p]+T*(v[p]-l[p]),u[f+4+p]=t[x+6+p]*(7/255)-8,u[f+12+p]=t[x+13+p]/255}if(a)for(let p=0;p<3;p++){let T=p*768+3*t[x+17+p];for(let w=0;w<3;w++)u[f+16+4*p+w]=i.getInt16(E+n+2*(T+w),!0)/65534}O(i.getUint32(x+9,!0),u,f+8);let b=t[x+16];y(b>0&&b<255,"invalid opacity"),u[f+3]=Math.log(b/(255-b))}return{raw:u,meta:c}}var C=`#version 300 es
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+layout(location=0) in uint id;
+uniform sampler2D splats;
+uniform vec4 r0,r1,r2,lens;
+uniform vec2 screen;
+uniform float shape,pointSize;
+uniform int mode;
+uniform vec2 extent;
+flat out vec4 tint;
+flat out vec3 conic;
+out vec2 delta;
+vec3 rotate(vec4 q,vec3 v) {
+  return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);
+}
+vec3 heat(float x){
+  vec3 a=vec3(.11,.19,.28), b=vec3(.12,.70,.72), c=vec3(1.,.87,.44);
+  return mix(mix(a,b,smoothstep(.0,.58,x)),c,smoothstep(.55,1.,x));
+}
+void main(){
+  ivec2 addr=ivec2(int(id&255u)*7,int(id>>8u));
+  vec4 pos=texelFetch(splats,addr,0);
+  vec4 world=vec4(pos.xyz,1.);
+  vec3 p=vec3(dot(world,r0),dot(world,r1),dot(world,r2));
+  if(p.z<=.05){gl_Position=vec4(2.,2.,0.,1.);return;}
+  vec2 center=lens.zw+lens.xy*p.xy/p.z;
+  vec3 scale=exp(texelFetch(splats,addr+ivec2(1,0),0).xyz);
+  vec4 q=texelFetch(splats,addr+ivec2(2,0),0);
+  vec3 color=texelFetch(splats,addr+ivec2(3,0),0).xyz;
+  vec3 dir=(p.x*r0.xyz+p.y*r1.xyz+p.z*r2.xyz)/length(p);
+  color+=dir.x*texelFetch(splats,addr+ivec2(4,0),0).xyz
+       + dir.y*texelFetch(splats,addr+ivec2(5,0),0).xyz
+       + dir.z*texelFetch(splats,addr+ivec2(6,0),0).xyz;
+  vec4 invQ=vec4(-q.xyz,q.w);
+  vec3 localX=scale*rotate(invQ,lens.x/p.z*(r0.xyz-r2.xyz*(p.x/p.z)));
+  vec3 localY=scale*rotate(invQ,lens.y/p.z*(r1.xyz-r2.xyz*(p.y/p.z)));
+  float softness=mix(pointSize,.2,shape);
+  float a=dot(localX,localX)*shape*shape+softness;
+  float b=dot(localX,localY)*shape*shape;
+  float c=dot(localY,localY)*shape*shape+softness;
+  vec2 corner=vec2((gl_VertexID&1)==0?-1.:1.,(gl_VertexID&2)==0?-1.:1.);
+  delta=corner*3.5*sqrt(vec2(a,c));
+  gl_Position=vec4((center+delta)/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
+  conic=vec3(c,-b,a)/max(a*c-b*b,.000001);
+  float alpha=1./(1.+exp(-pos.w));
+  if(mode==1)color=heat(.5+(extent.x-p.z)/(1.8*extent.y));
+  if(mode==2)color=abs(rotate(q,scale.x<scale.y&&scale.x<scale.z?vec3(1,0,0):(scale.y<scale.z?vec3(0,1,0):vec3(0,0,1))));
+  tint=vec4(clamp(color,0.,1.),mix(.98,alpha,smoothstep(0.,.76,shape)));
+}`,N=`#version 300 es
+precision highp float;
+flat in vec4 tint;
+flat in vec3 conic;
+in vec2 delta;
+out vec4 result;
+void main(){
+  float r2=dot(delta,delta.x*conic.xy+delta.y*conic.yz);
+  if(r2>12.25)discard;
+  float a=tint.a*exp(-.5*r2);
+  result=vec4(tint.rgb*a,a);
+}`,P=`#version 300 es
+precision highp float;
+void main(){
+ gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);
+}`,k=`#version 300 es
+precision highp float;
+uniform highp sampler2D frame;
+out vec4 result;
+void main(){result=texelFetch(frame,ivec2(gl_FragCoord.xy),0);}`;function I(r,t,e){let i=r.createProgram();for(let[o,a]of[[r.VERTEX_SHADER,t],[r.FRAGMENT_SHADER,e]]){let n=r.createShader(o);if(r.shaderSource(n,a),r.compileShader(n),!r.getShaderParameter(n,r.COMPILE_STATUS))throw new Error(r.getShaderInfoLog(n));r.attachShader(i,n),r.deleteShader(n)}if(r.linkProgram(i),!r.getProgramParameter(i,r.LINK_STATUS))throw new Error(r.getProgramInfoLog(i));return i}var R=class{constructor(t){this.a=new Uint32Array(t),this.b=new Uint32Array(t),this.depth=new Float32Array(t),this.bits=new Uint32Array(this.depth.buffer),this.count=new Uint32Array(2048)}order(t,e){let{a:i,b:o,bits:a,count:n,depth:h}=this,s=i.length;for(let c=0,l=0;c<s;c++,l+=28)i[c]=s-1-c,h[c]=Math.max(0,t[l]*e[0]+t[l+1]*e[1]+t[l+2]*e[2]+e[3]);for(let c=0;c<3;c++){let l=c*11,v=c===1?o:i,u=c===1?i:o;n.fill(0);for(let f=0;f<s;f++)n[a[f]>>>l&2047]++;let d=0;for(let f=n.length-1;f>=0;f--){let x=n[f];n[f]=d,d+=x}for(let f=0;f<s;f++){let x=v[f];u[n[a[x]>>>l&2047]++]=x}}return o}};function U(r){let t=r.createTexture();return r.bindTexture(r.TEXTURE_2D,t),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MIN_FILTER,r.NEAREST),r.texParameteri(r.TEXTURE_2D,r.TEXTURE_MAG_FILTER,r.NEAREST),t}var A=class{constructor(t){let e=t.getContext("webgl2",{antialias:!1,premultipliedAlpha:!0,alpha:!0,depth:!1,preserveDrawingBuffer:!0});if(!e)throw new Error("WebGL 2 is unavailable. Enable hardware acceleration or try another browser.");this.gl=e,this.canvas=t,this.p=I(e,C,N),this.uniform=Object.fromEntries("r0 r1 r2 lens screen shape pointSize mode extent".split(" ").map(i=>[i,e.getUniformLocation(this.p,i)])),this.data=U(e),this.va=e.createVertexArray(),e.bindVertexArray(this.va),this.index=e.createBuffer(),e.bindBuffer(e.ARRAY_BUFFER,this.index),e.enableVertexAttribArray(0),e.vertexAttribIPointer(0,1,e.UNSIGNED_INT,4,0),e.vertexAttribDivisor(0,1),e.bindVertexArray(null),(e.getExtension("EXT_color_buffer_float")||e.getExtension("EXT_color_buffer_half_float"))&&(this.blit=I(e,P,k),this.high=U(e),this.fbo=e.createFramebuffer()),e.blendFunc(e.ONE,e.ONE_MINUS_SRC_ALPHA),e.disable(e.DEPTH_TEST)}setModel(t){let e=this.gl,i=t.length/28;if(!Number.isInteger(i)||!i||i>65535)throw new Error("Invalid model length");this.raw=t,this.count=i,this.sorter=new R(i);let o=Math.ceil(i/256),a=new Float32Array(256*o*28);a.set(t),e.bindTexture(e.TEXTURE_2D,this.data),e.texImage2D(e.TEXTURE_2D,0,e.RGBA32F,7*256,o,0,e.RGBA,e.FLOAT,a),e.bindBuffer(e.ARRAY_BUFFER,this.index),e.bufferData(e.ARRAY_BUFFER,i*4,e.DYNAMIC_DRAW)}resize(t,e){let i=this.gl;t===this.w&&e===this.h||(this.canvas.width=this.w=t,this.canvas.height=this.h=e,i.viewport(0,0,t,e),this.fbo&&(i.bindTexture(i.TEXTURE_2D,this.high),i.texImage2D(i.TEXTURE_2D,0,i.RGBA16F,t,e,0,i.RGBA,i.HALF_FLOAT,null),i.bindFramebuffer(i.FRAMEBUFFER,this.fbo),i.framebufferTexture2D(i.FRAMEBUFFER,i.COLOR_ATTACHMENT0,i.TEXTURE_2D,this.high,0),i.checkFramebufferStatus(i.FRAMEBUFFER)!==i.FRAMEBUFFER_COMPLETE&&(i.deleteFramebuffer(this.fbo),this.fbo=null),i.bindFramebuffer(i.FRAMEBUFFER,null)))}draw({view:t,lens:e},{shape:i=1,mode:o=0,distance:a=4,radius:n=1,pointSize:h=.35}={}){let s=this.gl,c=this.uniform;if(!this.raw||!this.w)return;s.bindFramebuffer(s.FRAMEBUFFER,this.fbo??null),s.clearColor(0,0,0,0),s.clear(s.COLOR_BUFFER_BIT),s.enable(s.BLEND),s.useProgram(this.p),s.bindVertexArray(this.va),s.bindTexture(s.TEXTURE_2D,this.data),s.bindBuffer(s.ARRAY_BUFFER,this.index);let l=t.slice(8,12);s.bufferSubData(s.ARRAY_BUFFER,0,this.sorter.order(this.raw,l)),s.uniform4fv(c.r0,t.slice(0,4)),s.uniform4fv(c.r1,t.slice(4,8)),s.uniform4fv(c.r2,l),s.uniform4fv(c.lens,e),s.uniform2f(c.screen,this.w,this.h),s.uniform1f(c.shape,i),s.uniform1f(c.pointSize,h),s.uniform1i(c.mode,o),s.uniform2f(c.extent,a,n),s.drawArraysInstanced(s.TRIANGLE_STRIP,0,4,this.count),s.bindVertexArray(null),this.fbo&&(s.disable(s.BLEND),s.bindFramebuffer(s.FRAMEBUFFER,null),s.useProgram(this.blit),s.bindTexture(s.TEXTURE_2D,this.high),s.drawArrays(s.TRIANGLES,0,3))}destroy(){let t=this.gl;t.deleteTexture(this.data),t.deleteBuffer(this.index),t.deleteVertexArray(this.va),t.deleteProgram(this.p),this.high&&(t.deleteTexture(this.high),t.deleteProgram(this.blit)),this.fbo&&t.deleteFramebuffer(this.fbo)}};var F=(r,t,e)=>Math.max(t,Math.min(e,r)),S=(r,t)=>r[0]*t[0]+r[1]*t[1]+r[2]*t[2];function X(r,t,e){let{yaw:i,pitch:o,zoom:a,pivot:n,radius:h}=e,s=h*3.8/a,c=Math.sin(i),l=Math.cos(i),v=Math.sin(o),u=Math.cos(o),d=[l,0,-c],f=[c*v,-u,l*v],x=[-c*u,-v,-l*u],b=Math.min(r*1.46,t*1.35);return{view:[...d,-S(n,d),...f,-S(n,f),...x,s-S(n,x)],lens:[b,b,r*.5,t*.5],distance:s}}function j(r){let t=r.length/28,e=[0,0,0],i=.05,o=new Float32Array(t);for(let a=0;a<3;a++){for(let c=0;c<t;c++)o[c]=r[c*28+a];o.sort();let n=Math.floor(t*.002),h=o[n],s=o[t-1-n];e[a]=(h+s)/2,i=Math.max(i,(s-h)*.5)}return{pivot:e,radius:i}}var M=class{constructor(t,{onChange:e=()=>{},onError:i=()=>{},spin:o=!1,yaw:a=.51,pitch:n=.13}={}){this.el=t,this.viewer=new A(t),this.onChange=e,this.onError=i,this.home={yaw:a,pitch:n,zoom:1,pivot:[0,0,0],radius:1},this.pose={...this.home},this.shape=1,this.mode=0,this.spin=o,this.pointers=new Map,this.events=new AbortController,this.visible=!0,this.last=0,this.frame=0,this.fixed=null,this.bind(),this.resize=new ResizeObserver(()=>this.invalidate()),this.resize.observe(t),this.intersection=new IntersectionObserver(h=>{this.visible=h[0].isIntersecting,this.visible&&this.invalidate()}),this.intersection.observe(t)}setModel(t,e=!0){e&&(Object.assign(this.home,j(t)),this.pose={...this.home}),this.viewer.setModel(t),this.invalidate()}setSpin(t){this.spin=t,t&&(this.fixed=null),this.invalidate(),this.onChange(this)}change(t=0,e=0,i=1){this.spin=!1,this.fixed=null,this.pose.yaw+=t,this.pose.pitch=F(this.pose.pitch+e,-1.48,1.48),this.pose.zoom=F(this.pose.zoom*i,.52,2.65),this.onChange(this),this.invalidate()}reset(){this.pose={...this.home},this.change()}invalidate(){!this.frame&&this.visible&&!this.events.signal.aborted&&(this.frame=requestAnimationFrame(t=>{this.frame=0,!(!this.visible||document.hidden)&&(this.spin&&!this.fixed&&(this.pose.yaw+=.22*F((t-this.last)/1e3,0,.05),this.invalidate()),this.last=t,this.render())}))}render(){let{el:t,viewer:e,pose:i}=this;if(!t.clientWidth||!t.clientHeight||!e.raw)return;let o=Math.min(devicePixelRatio||1,2,1750/Math.max(t.clientWidth,t.clientHeight)),a=Math.max(1,Math.round(t.clientWidth*o)),n=Math.max(1,Math.round(t.clientHeight*o));e.resize(a,n);let h=this.fixed??X(a,n,i);if(this.fixed){let{width:s,height:c,lens:l,view:v}=this.fixed,u=Math.min(a/s,n/c),d={view:v,lens:[l[0]*u,l[1]*u,(l[2]-s/2)*u+a/2,(l[3]-c/2)*u+n/2]};e.draw(d,{shape:this.shape,mode:this.mode,radius:i.radius,pointSize:.45*o*o})}else e.draw(h,{shape:this.shape,mode:this.mode,distance:h.distance,radius:i.radius,pointSize:.45*o*o})}bind(){let t=this.el,e=this.pointers,i=(n,h,s,c)=>n.addEventListener(h,s,{...c,signal:this.events.signal}),o=()=>{let[n,h]=e.values();return Math.max(1,Math.hypot(n.x-h.x,n.y-h.y))};i(document,"visibilitychange",()=>this.invalidate()),i(t,"webglcontextlost",n=>{n.preventDefault(),this.setSpin(!1),this.onError("Graphics paused. Restoring your scene…")}),i(t,"webglcontextrestored",()=>{let n=this.viewer.raw;this.viewer=new A(t),n&&this.viewer.setModel(n),this.onError(""),this.invalidate()}),i(t,"pointerdown",n=>{n.button===0&&(t.setPointerCapture(n.pointerId),e.set(n.pointerId,{x:n.clientX,y:n.clientY}),this.setSpin(!1),t.classList.add("grab"))}),i(t,"pointermove",n=>{let h=e.get(n.pointerId);if(!h)return;let s=e.size===2?o():1;e.set(n.pointerId,{x:n.clientX,y:n.clientY});let c=4.2/Math.min(t.clientHeight,t.clientWidth);e.size===1&&this.change((h.x-n.clientX)*c,(n.clientY-h.y)*c),e.size===2&&this.change(0,0,o()/s)});let a=n=>{e.delete(n.pointerId),e.size||t.classList.remove("grab")};i(t,"lostpointercapture",a),i(t,"pointercancel",a),i(t,"pointerup",a),i(t,"wheel",n=>{!n.ctrlKey&&t!==document.activeElement&&innerWidth<820||(n.preventDefault(),this.change(0,0,Math.exp(F(-n.deltaY*(n.deltaMode?.05:.002),-.4,.4))))},{passive:!1}),i(t,"dblclick",()=>this.reset()),i(t,"keydown",n=>{let h={ArrowLeft:[.13],ArrowRight:[-.13],ArrowUp:[0,.1],ArrowDown:[0,-.1],"+":[0,0,1.14],"=":[0,0,1.14],"-":[0,0,.88]};if(Object.hasOwn(h,n.key))this.change(...h[n.key]);else if(n.key==="Home"||n.key==="0")this.reset();else if(n.key===" ")this.setSpin(!this.spin);else return;n.preventDefault()})}destroy(){this.events.abort(),this.resize.disconnect(),this.intersection.disconnect(),cancelAnimationFrame(this.frame),this.viewer.destroy()}};var m=r=>document.getElementById(r),_=r=>m("message").textContent=r;m("info").onclick=()=>m("about").showModal();try{let r=Uint8Array.from(atob(m("data").textContent),a=>a.charCodeAt(0)),{raw:t,meta:e}=z(r);m("name").textContent=e.name||"3D postcard",document.title=m("name").textContent+" · Splatpost",m("credit").textContent=e.credit,m("count").textContent=(t.length/28).toLocaleString("en-US")+" Gaussians";let i=a=>{m("toggle").setAttribute("d",a.spin?"M8 5v14M16 5v14":"M7 5l11 7-11 7z"),m("play").setAttribute("aria-pressed",a.spin)},o=new M(m("scene"),{spin:!matchMedia("(prefers-reduced-motion: reduce)").matches,onChange:i,onError:_});i(o),o.setModel(t),m("play").onclick=()=>o.setSpin(!o.spin),m("home").onclick=()=>o.reset(),m("out").onclick=()=>o.change(0,0,1/1.22),m("in").onclick=()=>o.change(0,0,1.22),m("points").onclick=()=>{o.shape=1-o.shape,m("points").setAttribute("aria-pressed",!o.shape),o.invalidate()},_("")}catch(r){_(r.message)}})();
+</script>
+</body>
+</html>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Solomon (solomonriaz)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
