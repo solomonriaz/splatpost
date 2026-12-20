@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f1" />
+    <meta
+      name="description"
+      content="Train a 3D Gaussian model in your browser. Explore full-color reconstructions and download a self-contained 3D postcard under one megabyte."
+    />
+    <title>Splatpost · 3D in a single file</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./desk/style.css" />
+    <script type="module" src="./desk/app.mjs"></script>
+  </head>
+  <body>
+    <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M3.8 9.5a8.5 8.5 0 1 1 1.4 7.8M3.8 4v5.5h5.6" />
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24">
+        <path d="M4 10V4h6M14 4h6v6M4 14v6h6M14 20h6v-6" />
+      </symbol>
+      <symbol id="i-back" viewBox="0 0 24 24">
+        <path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5" />
+      </symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24">
+        <path
+          d="M9 7c-4 .6-7 2.2-7 4.2 0 2.6 4.5 4.8 10 4.8s10-2.2 10-4.8c0-2-2.7-3.6-6.7-4.2M12 13l-3 3 3 3"
+        />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M7 4.8 19 12 7 19.2z" fill="currentColor" stroke-width="1" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M8.5 5v14m7-14v14" stroke-width="3.8" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+      </symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" /></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.7 1.2 3.4.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.7 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.3.8 1 .8 2.1v3.2c0 .3.2.7.8.6A11.4 11.4 0 0 0 12 .8"
+        />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M10.8 11H12v5.3h1.2M12 7.3v.2" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+    </svg>
+    <header class="wrap mast">
+      <a class="brand" href="#gallery"
+        ><img src="./mark.svg" alt="" width="36" height="36" />Splatpost</a
+      >
+      <nav aria-label="Main">
+        <a href="#gallery" aria-current="page">Gallery</a>
+        <a href="#train">Train a scene</a>
+        <a href="#results">Results</a>
+      </nav>
+      <div class="end">
+        <button id="help" aria-label="How it works">
+          <svg><use href="#i-info" /></svg><span>How it works</span>
+        </button>
+        <a
+          class="github"
+          href="https://github.com/solomonriaz/splatpost"
+          aria-label="GitHub repository"
+          target="_blank"
+          rel="noopener"
+          ><svg><use href="#i-github" /></svg><span>GitHub</span><svg><use href="#i-share" /></svg
+        ></a>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>Enable JavaScript to open this 3D scene.</noscript>
+      <div id="error" class="error" hidden role="alert"></div>
+      <section id="gallery" class="spread" aria-labelledby="scene-name">
+        <div class="scene">
+          <div id="stage" class="stage">
+            <canvas
+              id="scene"
+              tabindex="0"
+              aria-label="3D model. Drag or use arrow keys to orbit. Use plus and minus to zoom, and Home to reset."
+            ></canvas>
+            <div class="stage-top">
+              <div class="modes" role="group" aria-label="View mode">
+                <button data-mode="0" aria-pressed="true">Color</button>
+                <button data-mode="1" aria-pressed="false">Depth</button>
+                <button
+                  data-mode="2"
+                  aria-pressed="false"
+                  title="Show the shortest axis of each Gaussian"
+                >
+                  Axes
+                </button>
+              </div>
+              <button class="glass" id="expand" aria-label="Expand scene" title="Expand scene">
+                <svg><use href="#i-expand" /></svg>
+              </button>
+            </div>
+            <span id="loading" role="status">Opening postcard…</span>
+            <div class="stage-bottom">
+              <button class="glass text" id="rotate" aria-pressed="false" title="Auto-rotate">
+                <svg><use href="#i-play" /></svg><span>Rotate</span>
+              </button>
+              <div class="tools">
+                <button id="zoom-out" aria-label="Zoom out" title="Zoom out">
+                  <svg><use href="#i-minus" /></svg>
+                </button>
+                <button id="zoom-in" aria-label="Zoom in" title="Zoom in">
+                  <svg><use href="#i-plus" /></svg>
+                </button>
+                <button id="reset" aria-label="Reset view" title="Reset view">
+                  <svg><use href="#i-reset" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="stage-hint" id="hint">
+              <svg><use href="#i-orbit" /></svg>Drag to orbit
+            </div>
+          </div>
+          <div class="stage-foot">
+            <span class="mono" id="render-state">Interactive 3D</span>
+            <button class="quiet" id="reveal">
+              <svg><use href="#i-play" /></svg>Replay assembly
+            </button>
+          </div>
+        </div>
+        <div class="inspector">
+          <div class="neighbors">
+            <div class="mono">
+              <span class="coral">Postcard</span> &nbsp; <span id="serial">01 / 02</span>
+            </div>
+            <div class="arrows">
+              <button data-switch="-1" title="Previous postcard" aria-label="Previous postcard">
+                <svg><use href="#i-left" /></svg>
+              </button>
+              <button data-switch="1" title="Next postcard" aria-label="Next postcard">
+                <svg><use href="#i-right" /></svg>
+              </button>
+            </div>
+          </div>
+          <h1 id="scene-name">Flight Helmet</h1>
+          <p id="intro" class="lede"></p>
+          <div class="printed" aria-label="Select postcard">
+            <button data-scene="flight" aria-pressed="true">
+              <img alt="" src="./assets/flight.webp" width="58" height="60" /><span
+                >Flight Helmet<small>Studio render</small></span
+              >
+            </button>
+            <button data-scene="stone" aria-pressed="false">
+              <img alt="" src="./assets/stone.webp" width="58" height="60" /><span
+                >Buddha Head<small>Real photos</small></span
+              >
+            </button>
+          </div>
+          <div class="setting">
+            <div class="label-row">
+              <h2>File size limit</h2>
+              <span class="mono" id="file-size"></span>
+            </div>
+            <div class="segments" role="group" aria-label="File size limit" id="budgets">
+              <button data-tier="small">100 KB</button><button data-tier="medium">300 KB</button
+              ><button data-tier="studio" aria-pressed="true">1 MB</button>
+            </div>
+          </div>
+          <div class="setting">
+            <div class="label-row">
+              <label for="size">Gaussian size</label
+              ><output id="size-display" for="size" class="mono">100%</output>
+            </div>
+            <input type="range" min="0" max="100" value="100" id="size" />
+            <div class="label-row help">
+              <button id="as-points">Points</button><button id="as-surface">Surface</button>
+            </div>
+          </div>
+          <button id="download" class="cta" disabled>
+            <svg><use href="#i-download" /></svg>Download 3D postcard
+          </button>
+          <p class="caption">One HTML file. Open it offline in a WebGL 2 browser.</p>
+          <a class="proof" href="#results"
+            >Compare with a held-out view <svg><use href="#i-right" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="train" class="spread" hidden aria-labelledby="train-title">
+        <div class="scene">
+          <div class="stage" id="workbench">
+            <canvas
+              id="live"
+              tabindex="0"
+              aria-label="Live 3D training preview. Drag or use the arrow keys to orbit."
+            ></canvas>
+            <div class="stage-top">
+              <span class="chip mono" id="phase">Training preview</span
+              ><button class="glass" aria-label="Reset preview" title="Reset preview" id="zero">
+                <svg><use href="#i-reset" /></svg>
+              </button>
+            </div>
+            <span id="wait" role="status">Loading seed cloud…</span>
+            <div class="stage-bottom">
+              <span id="cloud" class="mono"></span><span id="elapsed" class="mono"></span>
+            </div>
+          </div>
+          <div class="trace">
+            <div>
+              <div class="label-row">
+                <span class="mono" id="progress-label">Optimizer steps</span
+                ><output id="progress-val">0 / 800</output>
+              </div>
+              <progress id="progress" value="0" max="800" aria-labelledby="progress-label"></progress>
+            </div>
+            <div class="spark">
+              <span class="mono">Monitor view</span><strong id="metric">—</strong>
+              <svg
+                id="curve"
+                viewBox="0 0 160 36"
+                role="img"
+                aria-label="Foreground PSNR on a fixed training image"
+              >
+                <polyline id="line" points="" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="inspector">
+          <div class="mono coral">WebGPU trainer</div>
+          <h1 id="train-title">Train a scene</h1>
+          <p class="lede">
+            Fit a 3D model to a set of images on this device. Drag the preview while it learns.
+          </p>
+          <div class="setting">
+            <label for="capture">Photo collection</label>
+            <select id="capture">
+              <option value="flight">Flight Helmet · 96 renders</option>
+              <option value="stone">Buddha Head · 47 photos</option>
+              <option value="own" id="own" hidden>Local file</option>
+            </select>
+            <label for="upload" class="drop" id="drop"
+              ><svg><use href="#i-plus" /></svg>Open a .posttrain file</label
+            >
+            <input type="file" id="upload" accept=".posttrain" class="visually-hidden" />
+            <button class="quiet" id="instructions">
+              Prepare my own photos <svg><use href="#i-chevron" /></svg>
+            </button>
+          </div>
+          <div class="setting">
+            <h2>Training preset</h2>
+            <div class="segments" id="presets" role="group" aria-label="Training preset">
+              <button data-preset="quick" aria-pressed="true">Quick</button
+              ><button data-preset="studio">Studio</button>
+            </div>
+            <p class="caption" id="preset-text"></p>
+          </div>
+          <button class="cta" id="run" disabled>Start training</button>
+          <div class="actions">
+            <button id="start-over" class="secondary" disabled>Reset</button>
+            <button id="save-fit" class="secondary" disabled>
+              <svg><use href="#i-download" /></svg>Export HTML
+            </button>
+          </div>
+          <p class="caption" role="status" id="fit-status">Checking WebGPU…</p>
+        </div>
+      </section>
+      <section id="results" hidden aria-labelledby="results-title">
+        <div class="result-intro">
+          <div>
+            <span class="mono coral">Evaluation</span>
+            <h1 id="results-title">Unseen views</h1>
+          </div>
+          <p class="lede">
+            The model never trained on these images. Drag the divider to compare a reference with the 3D
+            reconstruction from the same camera.
+          </p>
+        </div>
+        <div class="spread">
+          <div>
+            <div class="compare" id="comparison">
+              <img id="reference" alt="Reference image from the held-out camera" />
+              <canvas id="estimate" aria-label="Rendering from the saved postcard"></canvas>
+              <span class="before">Reference</span><span class="after">Model</span>
+              <div id="divider"><span>↔</span></div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                id="split"
+                aria-label="Reference and model comparison"
+              />
+              <canvas
+                id="residual"
+                hidden
+                aria-label="Mean absolute pixel error. Dark is a close match and yellow is a large difference."
+              ></canvas>
+              <span id="legend" hidden>RGB error &nbsp; 0 <i></i> 64+</span>
+              <button
+                id="show-errors"
+                aria-pressed="false"
+                aria-controls="residual"
+                title="Mean absolute difference per RGB channel on a 0 to 255 scale"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 3v18M12 7l4-3M12 12l7-6M12 17l9-8M13 21l8-7" />
+                </svg>
+                Error map
+              </button>
+            </div>
+            <div class="camera-slider">
+              <button id="prev" aria-label="Previous camera">
+                <svg><use href="#i-left" /></svg>
+              </button>
+              <input id="camera" type="range" min="1" max="24" value="1" aria-label="Test camera" />
+              <span id="camera-label" class="mono"></span>
+              <button id="next" aria-label="Next camera">
+                <svg><use href="#i-right" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="inspector">
+            <label for="case">Evaluation set</label>
+            <select id="case">
+              <option value="flight">Flight Helmet · 24 rendered views</option>
+              <option value="stone">Buddha Head · 14 real photos</option>
+            </select>
+            <div id="limits" class="segments" role="group" aria-label="File size limit">
+              <button data-tier="small">100 KB</button><button data-tier="medium">300 KB</button
+              ><button data-tier="studio">1 MB</button>
+            </div>
+            <div id="numbers"></div>
+            <div id="score-note"></div>
+            <div class="actions">
+              <a
+                class="secondary"
+                href="https://github.com/solomonriaz/splatpost/blob/main/METHOD.md"
+                target="_blank"
+                rel="noopener"
+                >Method <svg><use href="#i-share" /></svg></a
+              ><a
+                class="secondary"
+                href="https://github.com/solomonriaz/splatpost/blob/main/results/benchmark.json"
+                target="_blank"
+                rel="noopener"
+                >Raw scores <svg><use href="#i-share" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="table-area">
+          <h2>File size and image quality</h2>
+          <p>
+            Each row represents a separate fit. Scores use the object pixels in each reference mask.
+            Higher PSNR means lower reconstruction error.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Limit</th>
+                  <th>Gaussians</th>
+                  <th>HTML bytes</th>
+                  <th>Before encoding</th>
+                  <th>After encoding</th>
+                  <th>Mask IoU</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <span
+        >3D Gaussian splatting <i>·</i>
+        <a
+          href="https://github.com/solomonriaz/splatpost/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >MIT</a
+        ></span
+      >
+      <button id="credits">
+        Data &amp; credits <svg><use href="#i-info" /></svg>
+      </button>
+    </footer>
+    <dialog id="dialog">
+      <button class="close" aria-label="Close dialog" id="close">
+        <svg><use href="#i-close" /></svg>
+      </button>
+      <div id="body"></div>
+    </dialog>
+  </body>
+</html>

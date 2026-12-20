@@ -1,0 +1,1882 @@
+{
+  "flight-studio": {
+    "scene": "Flight",
+    "trainingViews": 96,
+    "width": 512,
+    "height": 512,
+    "steps": 8000,
+    "budget": 32768,
+    "seed": 42,
+    "directional": true,
+    "isotropic": false,
+    "initial": 8192,
+    "adapter": "apple metal-3",
+    "node": "v26.15.0",
+    "history": [
+      {
+        "step": 0,
+        "points": 8192,
+        "seconds": 0,
+        "validation": {
+          "foreground": 17.973954680403054,
+          "full": 24.304500809027346,
+          "iou": 0.8803398082159845
+        }
+      },
+      {
+        "step": 672,
+        "points": 8192,
+        "seconds": 4.881,
+        "validation": {
+          "foreground": 21.327347240011136,
+          "full": 28.441927771789455,
+          "iou": 0.9871808014192159
+        }
+      },
+      {
+        "step": 1332,
+        "points": 8192,
+        "seconds": 8.85,
+        "validation": {
+          "foreground": 21.88111989988718,
+          "full": 29.017256996747985,
+          "iou": 0.988137241427546
+        }
+      },
+      {
+        "step": 2000,
+        "points": 11585,
+        "seconds": 12.767,
+        "validation": {
+          "foreground": 22.742873652484416,
+          "full": 29.89403304580809,
+          "iou": 0.9929661671942069
+        }
+      },
+      {
+        "step": 2666,
+        "points": 13777,
+        "seconds": 16.759,
+        "validation": {
+          "foreground": 23.186721847263957,
+          "full": 30.343073555333074,
+          "iou": 0.9942102217390537
+        }
+      },
+      {
+        "step": 3332,
+        "points": 16384,
+        "seconds": 20.888,
+        "validation": {
+          "foreground": 23.642858084876636,
+          "full": 30.79704512941565,
+          "iou": 0.994824532749358
+        }
+      },
+      {
+        "step": 3997,
+        "points": 19484,
+        "seconds": 25.198,
+        "validation": {
+          "foreground": 24.212354220383958,
+          "full": 31.36636910962717,
+          "iou": 0.9950060983240304
+        }
+      },
+      {
+        "step": 4664,
+        "points": 23170,
+        "seconds": 29.744,
+        "validation": {
+          "foreground": 24.6597792007717,
+          "full": 31.81428961239317,
+          "iou": 0.9952571283069478
+        }
+      },
+      {
+        "step": 5330,
+        "points": 27554,
+        "seconds": 34.551,
+        "validation": {
+          "foreground": 24.798714411706815,
+          "full": 31.95382150356892,
+          "iou": 0.995777320044619
+        }
+      },
+      {
+        "step": 5995,
+        "points": 32768,
+        "seconds": 39.657,
+        "validation": {
+          "foreground": 25.170861922054886,
+          "full": 32.3240274606729,
+          "iou": 0.9956865676698778
+        }
+      },
+      {
+        "step": 6667,
+        "points": 32768,
+        "seconds": 44.85,
+        "validation": {
+          "foreground": 25.387413092717054,
+          "full": 32.537976977704155,
+          "iou": 0.9957773154296614
+        }
+      },
+      {
+        "step": 7327,
+        "points": 32768,
+        "seconds": 49.968,
+        "validation": {
+          "foreground": 25.540282274528394,
+          "full": 32.690709292236775,
+          "iou": 0.9958354687675124
+        }
+      },
+      {
+        "step": 7999,
+        "points": 32768,
+        "seconds": 55.183,
+        "validation": {
+          "foreground": 25.66326177518735,
+          "full": 32.81491938543271,
+          "iou": 0.9960102285539983
+        }
+      },
+      {
+        "step": 8000,
+        "points": 32768,
+        "seconds": 55.191,
+        "validation": {
+          "foreground": 25.662694474459986,
+          "full": 32.81436461703236,
+          "iou": 0.9960056121959071
+        }
+      }
+    ],
+    "encodingSeconds": 0.344,
+    "optimizationSeconds": 55.191,
+    "referencesLost": 0,
+    "postBytes": 660121,
+    "compressedValidation": {
+      "foreground": 25.605054938264715,
+      "full": 32.75775290732494,
+      "iou": 0.9959958917870063
+    }
+  },
+  "flight-medium": {
+    "scene": "Flight",
+    "trainingViews": 96,
+    "width": 512,
+    "height": 512,
+    "steps": 6000,
+    "budget": 9984,
+    "seed": 42,
+    "directional": true,
+    "isotropic": false,
+    "initial": 2496,
+    "adapter": "apple metal-3",
+    "node": "v26.15.0",
+    "history": [
+      {
+        "step": 0,
+        "points": 2496,
+        "seconds": 0,
+        "validation": {
+          "foreground": 17.168387409108025,
+          "full": 23.248963910515755,
+          "iou": 0.806558914508604
+        }
+      },
+      {
+        "step": 504,
+        "points": 2496,
+        "seconds": 5.696,
+        "validation": {
+          "foreground": 20.34408792143363,
+          "full": 27.448487380935685,
+          "iou": 0.9831715828643425
+        }
+      },
+      {
+        "step": 1008,
+        "points": 2496,
+        "seconds": 10.37,
+        "validation": {
+          "foreground": 21.077014428945343,
+          "full": 28.18292479606049,
+          "iou": 0.9865350799022378
+        }
+      },
+      {
+        "step": 1503,
+        "points": 3530,
+        "seconds": 14.741,
+        "validation": {
+          "foreground": 21.52551372536114,
+          "full": 28.673323404516836,
+          "iou": 0.9908229440602971
+        }
+      },
+      {
+        "step": 2002,
+        "points": 4198,
+        "seconds": 19.186,
+        "validation": {
+          "foreground": 22.062848441723244,
+          "full": 29.20999764071503,
+          "iou": 0.992167226964891
+        }
+      },
+      {
+        "step": 2502,
+        "points": 4992,
+        "seconds": 23.684,
+        "validation": {
+          "foreground": 22.314869938462078,
+          "full": 29.458955178212005,
+          "iou": 0.9929908414811793
+        }
+      },
+      {
+        "step": 3001,
+        "points": 5937,
+        "seconds": 28.269,
+        "validation": {
+          "foreground": 22.74351826078885,
+          "full": 29.893939183895743,
+          "iou": 0.9936176848904644
+        }
+      },
+      {
+        "step": 3501,
+        "points": 7060,
+        "seconds": 32.954,
+        "validation": {
+          "foreground": 23.100985074589534,
+          "full": 30.255596503245503,
+          "iou": 0.9942671573870706
+        }
+      },
+      {
+        "step": 4000,
+        "points": 8396,
+        "seconds": 37.549,
+        "validation": {
+          "foreground": 23.41626170717386,
+          "full": 30.56956930167415,
+          "iou": 0.9947174982552314
+        }
+      },
+      {
+        "step": 4511,
+        "points": 9984,
+        "seconds": 40.202,
+        "validation": {
+          "foreground": 23.64045101754954,
+          "full": 30.795162655379816,
+          "iou": 0.9951096785791732
+        }
+      },
+      {
+        "step": 5003,
+        "points": 9984,
+        "seconds": 42.738,
+        "validation": {
+          "foreground": 23.788849997361172,
+          "full": 30.943618021245666,
+          "iou": 0.9948863287508293
+        }
+      },
+      {
+        "step": 5507,
+        "points": 9984,
+        "seconds": 45.34,
+        "validation": {
+          "foreground": 24.061763006919872,
+          "full": 31.214406534577634,
+          "iou": 0.9953279524418893
+        }
+      },
+      {
+        "step": 6000,
+        "points": 9984,
+        "seconds": 47.878,
+        "validation": {
+          "foreground": 24.080316856098268,
+          "full": 31.232968825231012,
+          "iou": 0.9953166660740095
+        }
+      }
+    ],
+    "encodingSeconds": 0.109,
+    "optimizationSeconds": 47.878,
+    "referencesLost": 0,
+    "postBytes": 204441,
+    "compressedValidation": {
+      "foreground": 24.04928397937503,
+      "full": 31.202563883673054,
+      "iou": 0.9953160776911153
+    }
+  },
+  "flight-small": {
+    "scene": "Flight",
+    "trainingViews": 96,
+    "width": 512,
+    "height": 512,
+    "steps": 4800,
+    "budget": 2560,
+    "seed": 42,
+    "directional": true,
+    "isotropic": false,
+    "initial": 640,
+    "adapter": "apple metal-3",
+    "node": "v26.15.0",
+    "history": [
+      {
+        "step": 0,
+        "points": 640,
+        "seconds": 0,
+        "validation": {
+          "foreground": 16.297199751676118,
+          "full": 21.87597012239471,
+          "iou": 0.6924006035470184
+        }
+      },
+      {
+        "step": 408,
+        "points": 640,
+        "seconds": 4.122,
+        "validation": {
+          "foreground": 19.0928822432637,
+          "full": 26.185733740986052,
+          "iou": 0.9692419775722252
+        }
+      },
+      {
+        "step": 804,
+        "points": 640,
+        "seconds": 7.214,
+        "validation": {
+          "foreground": 19.577054837456107,
+          "full": 26.682301445211056,
+          "iou": 0.9782723442905783
+        }
+      },
+      {
+        "step": 1200,
+        "points": 905,
+        "seconds": 10.01,
+        "validation": {
+          "foreground": 20.257605514237067,
+          "full": 27.368637395421406,
+          "iou": 0.9845874910608806
+        }
+      },
+      {
+        "step": 1601,
+        "points": 1076,
+        "seconds": 12.945,
+        "validation": {
+          "foreground": 20.568788996886394,
+          "full": 27.676403298535444,
+          "iou": 0.9874135115265364
+        }
+      },
+      {
+        "step": 2004,
+        "points": 1280,
+        "seconds": 15.827,
+        "validation": {
+          "foreground": 20.853247014917923,
+          "full": 27.974863306609354,
+          "iou": 0.9885433894233685
+        }
+      },
+      {
+        "step": 2405,
+        "points": 1522,
+        "seconds": 18.921,
+        "validation": {
+          "foreground": 21.141149821514123,
+          "full": 28.267169402328445,
+          "iou": 0.9897939691242431
+        }
+      },
+      {
+        "step": 2808,
+        "points": 1810,
+        "seconds": 21.784,
+        "validation": {
+          "foreground": 21.34832397885945,
+          "full": 28.476022920513817,
+          "iou": 0.9910449311195806
+        }
+      },
+      {
+        "step": 3210,
+        "points": 2153,
+        "seconds": 25.027,
+        "validation": {
+          "foreground": 21.58201740045025,
+          "full": 28.7136751856165,
+          "iou": 0.9915517491162428
+        }
+      },
+      {
+        "step": 3611,
+        "points": 2560,
+        "seconds": 28.269,
+        "validation": {
+          "foreground": 21.771762525167365,
+          "full": 28.90736520349233,
+          "iou": 0.9921097655211217
+        }
+      },
+      {
+        "step": 4007,
+        "points": 2560,
+        "seconds": 31.881,
+        "validation": {
+          "foreground": 21.882097805625875,
+          "full": 29.017946744201954,
+          "iou": 0.9923754519909602
+        }
+      },
+      {
+        "step": 4403,
+        "points": 2560,
+        "seconds": 36.035,
+        "validation": {
+          "foreground": 21.979661165275516,
+          "full": 29.113999422541866,
+          "iou": 0.9927643968772485
+        }
+      },
+      {
+        "step": 4800,
+        "points": 2560,
+        "seconds": 40.238,
+        "validation": {
+          "foreground": 21.972375153111546,
+          "full": 29.10954496419448,
+          "iou": 0.9926069057838913
+        }
+      }
+    ],
+    "encodingSeconds": 0.036,
+    "optimizationSeconds": 40.238,
+    "referencesLost": 0,
+    "postBytes": 55961,
+    "compressedValidation": {
+      "foreground": 21.96021153385985,
+      "full": 29.097897235035404,
+      "iou": 0.9926203466722859
+    }
+  },
+  "flight-control": {
+    "scene": "Flight",
+    "trainingViews": 96,
+    "width": 512,
+    "height": 512,
+    "steps": 4800,
+    "budget": 32768,
+    "seed": 42,
+    "directional": true,
+    "isotropic": false,
+    "initial": 8192,
+    "adapter": "apple metal-3",
+    "node": "v26.15.0",
+    "history": [
+      {
+        "step": 0,
+        "points": 8192,
+        "seconds": 0,
+        "validation": {
+          "foreground": 17.973954680403054,
+          "full": 24.304500809027346,
+          "iou": 0.8803398082159845
+        }
+      },
+      {
+        "step": 408,
+        "points": 8192,
+        "seconds": 3.128,
+        "validation": {
+          "foreground": 20.798897527449927,
+          "full": 27.922726477956786,
+          "iou": 0.9858466840079537
+        }
+      },
+      {
+        "step": 804,
+        "points": 8192,
+        "seconds": 5.697,
+        "validation": {
+          "foreground": 21.435430421578506,
+          "full": 28.567956770637807,
+          "iou": 0.988545692336524
+        }
+      },
+      {
+        "step": 1200,
+        "points": 11585,
+        "seconds": 8.175,
+        "validation": {
+          "foreground": 22.447420963250206,
+          "full": 29.588861660835125,
+          "iou": 0.9919122854885059
+        }
+      },
+      {
+        "step": 1601,
+        "points": 13777,
+        "seconds": 10.712,
+        "validation": {
+          "foreground": 22.901526198404316,
+          "full": 30.05685101037388,
+          "iou": 0.9937072018142453
+        }
+      },
+      {
+        "step": 2004,
+        "points": 16384,
+        "seconds": 13.313,
+        "validation": {
+          "foreground": 23.305618436416253,
+          "full": 30.464909857148225,
+          "iou": 0.9945830071244702
+        }
+      },
+      {
+        "step": 2405,
+        "points": 19484,
+        "seconds": 16,
+        "validation": {
+          "foreground": 23.721709932844856,
+          "full": 30.881309899600755,
+          "iou": 0.9951222161996768
+        }
+      },
+      {
+        "step": 2808,
+        "points": 23170,
+        "seconds": 18.817,
+        "validation": {
+          "foreground": 24.038519024433743,
+          "full": 31.195635132063686,
+          "iou": 0.9952377022440425
+        }
+      },
+      {
+        "step": 3210,
+        "points": 27554,
+        "seconds": 21.773,
+        "validation": {
+          "foreground": 24.400785426941397,
+          "full": 31.55879797744683,
+          "iou": 0.9955843203043968
+        }
+      },
+      {
+        "step": 3611,
+        "points": 32768,
+        "seconds": 24.892,
+        "validation": {
+          "foreground": 24.609241271679306,
+          "full": 31.76545059692735,
+          "iou": 0.9955931960753438
+        }
+      },
+      {
+        "step": 4007,
+        "points": 32768,
+        "seconds": 27.951,
+        "validation": {
+          "foreground": 24.726761015205383,
+          "full": 31.88338285773172,
+          "iou": 0.9956207519034077
+        }
+      },
+      {
+        "step": 4403,
+        "points": 32768,
+        "seconds": 31.011,
+        "validation": {
+          "foreground": 24.946865847866317,
+          "full": 32.10320369637646,
+          "iou": 0.9956973625076277
+        }
+      },
+      {
+        "step": 4800,
+        "points": 32768,
+        "seconds": 34.082,
+        "validation": {
+          "foreground": 24.959948965961896,
+          "full": 32.11693551229883,
+          "iou": 0.9957011568816833
+        }
+      }
+    ],
+    "encodingSeconds": 0.288,
+    "optimizationSeconds": 34.082,
+    "referencesLost": 0,
+    "postBytes": 660121,
+    "compressedValidation": {
+      "foreground": 24.920667262208,
+      "full": 32.078406582592976,
+      "iou": 0.995719107818959
+    }
+  },
+  "flight-flat": {
+    "scene": "Flight",
+    "trainingViews": 96,
+    "width": 512,
+    "height": 512,
+    "steps": 4800,
+    "budget": 32768,
+    "seed": 42,
+    "directional": false,
+    "isotropic": false,
+    "initial": 8192,
+    "adapter": "apple metal-3",
+    "node": "v26.15.0",
+    "history": [
+      {
+        "step": 0,
+        "points": 8192,
+        "seconds": 0,
+        "validation": {
+          "foreground": 17.973954680403054,
+          "full": 24.304500809027346,
+          "iou": 0.8803398082159845
+        }
+      },
+      {
+        "step": 408,
+        "points": 8192,
+        "seconds": 3.154,
+        "validation": {
+          "foreground": 20.19417742639583,
+          "full": 27.326666321631123,
+          "iou": 0.9859646363484015
+        }
+      },
+      {
+        "step": 804,
+        "points": 8192,
+        "seconds": 5.74,
+        "validation": {
+          "foreground": 20.76130824720141,
+          "full": 27.90129103522683,
+          "iou": 0.988206278701861
+        }
+      },
+      {
+        "step": 1200,
+        "points": 11585,
+        "seconds": 8.254,
+        "validation": {
+          "foreground": 21.550154538468632,
+          "full": 28.693742652590817,
+          "iou": 0.9918302723991697
+        }
+      },
+      {
+        "step": 1601,
+        "points": 13777,
+        "seconds": 10.845,
+        "validation": {
+          "foreground": 21.891431510427,
+          "full": 29.04636639136866,
+          "iou": 0.9934877263769782
+        }
+      },
+      {
+        "step": 2004,
+        "points": 16384,
+        "seconds": 13.535,
+        "validation": {
+          "foreground": 22.19934596892079,
+          "full": 29.360946061555023,
+          "iou": 0.9941565481913445
+        }
+      },
+      {
+        "step": 2405,
+        "points": 19484,
+        "seconds": 16.338,
+        "validation": {
+          "foreground": 22.555594891443633,
+          "full": 29.717461099715006,
+          "iou": 0.9948915388386751
+        }
+      },
+      {
+        "step": 2808,
+        "points": 23170,
+        "seconds": 19.321,
+        "validation": {
+          "foreground": 22.826819660849726,
+          "full": 29.98871981780904,
+          "iou": 0.9948474032415113
+        }
+      },
+      {
+        "step": 3210,
+        "points": 27554,
+        "seconds": 22.472,
+        "validation": {
+          "foreground": 23.138949398893132,
+          "full": 30.301092714465383,
+          "iou": 0.9952806882401272
+        }
+      },
+      {
+        "step": 3611,
+        "points": 32768,
+        "seconds": 27.481,
+        "validation": {
+          "foreground": 23.292203053575026,
+          "full": 30.452967900516594,
+          "iou": 0.9953160391877427
+        }
+      },
+      {
+        "step": 4007,
+        "points": 32768,
+        "seconds": 32.814,
+        "validation": {
+          "foreground": 23.409134934730943,
+          "full": 30.569962807410587,
+          "iou": 0.9952749098984768
+        }
+      },
+      {
+        "step": 4403,
+        "points": 32768,
+        "seconds": 38.089,
+        "validation": {
+          "foreground": 23.61433398481628,
+          "full": 30.772902322906543,
+          "iou": 0.9954483156089204
+        }
+      },
+      {
+        "step": 4800,
+        "points": 32768,
+        "seconds": 43.362,
+        "validation": {
+          "foreground": 23.611416261957103,
+          "full": 30.771049834845275,
+          "iou": 0.9954654135321391
+        }
+      }
+    ],
+    "encodingSeconds": 0.006,
+    "optimizationSeconds": 43.362,
+    "referencesLost": 0,
+    "postBytes": 557209,
+    "compressedValidation": {
+      "foreground": 23.610957852677277,
+      "full": 30.77055494432661,
+      "iou": 0.9954536576140872
+    }
+  },
+  "flight-iso": {
+    "scene": "Flight",
+    "trainingViews": 96,
+    "width": 512,
+    "height": 512,
+    "steps": 4800,
+    "budget": 32768,
+    "seed": 42,
+    "directional": true,
+    "isotropic": true,
+    "initial": 8192,
+    "adapter": "apple metal-3",
+    "node": "v26.15.0",
+    "history": [
+      {
+        "step": 0,
+        "points": 8192,
+        "seconds": 0,
+        "validation": {
+          "foreground": 17.973954680403054,
+          "full": 24.304500809027346,
+          "iou": 0.8803398082159845
+        }
+      },
+      {
+        "step": 408,
+        "points": 8192,
+        "seconds": 4.985,
+        "validation": {
+          "foreground": 20.33046029383445,
+          "full": 27.443427326669006,
+          "iou": 0.9811753946203758
+        }
+      },
+      {
+        "step": 804,
+        "points": 8192,
+        "seconds": 8.997,
+        "validation": {
+          "foreground": 20.891187388833007,
+          "full": 28.009894965650492,
+          "iou": 0.9855034745942125
+        }
+      },
+      {
+        "step": 1200,
+        "points": 11585,
+        "seconds": 12.555,
+        "validation": {
+          "foreground": 21.533747267062612,
+          "full": 28.66255099332159,
+          "iou": 0.9889135083426318
+        }
+      },
+      {
+        "step": 1601,
+        "points": 13777,
+        "seconds": 16.609,
+        "validation": {
+          "foreground": 21.898995649258257,
+          "full": 29.03079588168843,
+          "iou": 0.9911779841888474
+        }
+      },
+      {
+        "step": 2004,
+        "points": 16384,
+        "seconds": 20.369,
+        "validation": {
+          "foreground": 22.17099712759197,
+          "full": 29.31226300530056,
+          "iou": 0.9920742777866849
+        }
+      },
+      {
+        "step": 2405,
+        "points": 19484,
+        "seconds": 24.035,
+        "validation": {
+          "foreground": 22.537913026064995,
+          "full": 29.67932257499451,
+          "iou": 0.993020855806482
+        }
+      },
+      {
+        "step": 2808,
+        "points": 23170,
+        "seconds": 27.778,
+        "validation": {
+          "foreground": 22.635848698229655,
+          "full": 29.78201067092809,
+          "iou": 0.9933662857035692
+        }
+      },
+      {
+        "step": 3210,
+        "points": 27554,
+        "seconds": 31.669,
+        "validation": {
+          "foreground": 22.92774142038121,
+          "full": 30.073545297434176,
+          "iou": 0.9938732147667415
+        }
+      },
+      {
+        "step": 3611,
+        "points": 32768,
+        "seconds": 35.719,
+        "validation": {
+          "foreground": 23.06557623244656,
+          "full": 30.213295465133072,
+          "iou": 0.9943309891276843
+        }
+      },
+      {
+        "step": 4007,
+        "points": 32768,
+        "seconds": 39.735,
+        "validation": {
+          "foreground": 23.091623548760392,
+          "full": 30.2387429013376,
+          "iou": 0.9942543796343867
+        }
+      },
+      {
+        "step": 4403,
+        "points": 32768,
+        "seconds": 43.83,
+        "validation": {
+          "foreground": 23.214009038412588,
+          "full": 30.361010602477517,
+          "iou": 0.994596494244851
+        }
+      },
+      {
+        "step": 4800,
+        "points": 32768,
+        "seconds": 48.003,
+        "validation": {
+          "foreground": 23.173446074807725,
+          "full": 30.321394376345438,
+          "iou": 0.9945054158806732
+        }
+      }
+    ],
+    "encodingSeconds": 0.3,
+    "optimizationSeconds": 48.003,
+    "referencesLost": 0,
+    "postBytes": 660121,
+    "compressedValidation": {
+      "foreground": 23.13765896410537,
+      "full": 30.286709495527862,
+      "iou": 0.9945056262034848
+    }
+  },
+  "stone-studio": {
+    "scene": "Stone",
+    "trainingViews": 47,
+    "width": 512,
+    "height": 288,
+    "steps": 8000,
+    "budget": 32768,
+    "seed": 42,
+    "directional": true,
+    "isotropic": false,
+    "initial": 8192,
+    "adapter": "apple metal-3",
+    "node": "v26.15.0",
+    "history": [
+      {
+        "step": 0,
+        "points": 8192,
+        "seconds": 0,
+        "validation": {
+          "foreground": 19.237275240724355,
+          "full": 24.976781670536898,
+          "iou": 0.8954226455601143
+        }
+      },
+      {
+        "step": 672,
+        "points": 8192,
+        "seconds": 4.901,
+        "validation": {
+          "foreground": 22.70156598501004,
+          "full": 28.591632242250608,
+          "iou": 0.9905174746024414
+        }
+      },
+      {
+        "step": 1332,
+        "points": 8192,
+        "seconds": 9.235,
+        "validation": {
+          "foreground": 23.7884690036103,
+          "full": 29.657847371500726,
+          "iou": 0.9907388230703108
+        }
+      },
+      {
+        "step": 2000,
+        "points": 11585,
+        "seconds": 13.717,
+        "validation": {
+          "foreground": 23.833255026440273,
+          "full": 29.717626751783417,
+          "iou": 0.9932384228650291
+        }
+      },
+      {
+        "step": 2666,
+        "points": 13777,
+        "seconds": 18.491,
+        "validation": {
+          "foreground": 24.19997818706042,
+          "full": 30.0764382641581,
+          "iou": 0.993533553544853
+        }
+      },
+      {
+        "step": 3332,
+        "points": 16384,
+        "seconds": 23.728,
+        "validation": {
+          "foreground": 24.276214258517086,
+          "full": 30.149046241051295,
+          "iou": 0.9936801955455045
+        }
+      },
+      {
+        "step": 3997,
+        "points": 19484,
+        "seconds": 29.489,
+        "validation": {
+          "foreground": 24.637903004089406,
+          "full": 30.511998451071282,
+          "iou": 0.9940655362966608
+        }
+      },
+      {
+        "step": 4664,
+        "points": 23170,
+        "seconds": 35.958,
+        "validation": {
+          "foreground": 24.549055352261643,
+          "full": 30.41165888679932,
+          "iou": 0.994390517466543
+        }
+      },
+      {
+        "step": 5330,
+        "points": 27554,
+        "seconds": 43.164,
+        "validation": {
+          "foreground": 24.33201104804894,
+          "full": 30.200410607710527,
+          "iou": 0.994216725241379
+        }
+      },
+      {
+        "step": 5995,
+        "points": 32768,
+        "seconds": 50.921,
+        "validation": {
+          "foreground": 24.97067146620221,
+          "full": 30.82845725928057,
+          "iou": 0.9940269354216534
+        }
+      },
+      {
+        "step": 6667,
+        "points": 32768,
+        "seconds": 58.821,
+        "validation": {
+          "foreground": 24.957819562502195,
+          "full": 30.817681327090536,
+          "iou": 0.994288838712365
+        }
+      },
+      {
+        "step": 7327,
+        "points": 32768,
+        "seconds": 66.673,
+        "validation": {
+          "foreground": 25.165583757618403,
+          "full": 31.019276966768228,
+          "iou": 0.9942956714841472
+        }
+      },
+      {
+        "step": 7999,
+        "points": 32768,
+        "seconds": 74.664,
+        "validation": {
+          "foreground": 25.01535318857756,
+          "full": 30.866078670663487,
+          "iou": 0.994374795519876
+        }
+      },
+      {
+        "step": 8000,
+        "points": 32768,
+        "seconds": 74.672,
+        "validation": {
+          "foreground": 25.010309737484054,
+          "full": 30.86124443472153,
+          "iou": 0.9943682044285639
+        }
+      }
+    ],
+    "encodingSeconds": 0.353,
+    "optimizationSeconds": 74.672,
+    "referencesLost": 0,
+    "postBytes": 660173,
+    "compressedValidation": {
+      "foreground": 25.00357209235321,
+      "full": 30.85551976129537,
+      "iou": 0.9943694506313249
+    }
+  },
+  "stone-medium": {
+    "scene": "Stone",
+    "trainingViews": 47,
+    "width": 512,
+    "height": 288,
+    "steps": 6000,
+    "budget": 9984,
+    "seed": 42,
+    "directional": true,
+    "isotropic": false,
+    "initial": 2496,
+    "adapter": "apple metal-3",
+    "node": "v26.15.0",
+    "history": [
+      {
+        "step": 0,
+        "points": 2496,
+        "seconds": 0,
+        "validation": {
+          "foreground": 18.628274099789106,
+          "full": 24.269770128284602,
+          "iou": 0.8251889013466593
+        }
+      },
+      {
+        "step": 504,
+        "points": 2496,
+        "seconds": 3.304,
+        "validation": {
+          "foreground": 22.446638369380185,
+          "full": 28.326136829460552,
+          "iou": 0.9878617005853058
+        }
+      },
+      {
+        "step": 1008,
+        "points": 2496,
+        "seconds": 6.125,
+        "validation": {
+          "foreground": 22.416023749257622,
+          "full": 28.299483597562528,
+          "iou": 0.9900869097483223
+        }
+      },
+      {
+        "step": 1503,
+        "points": 3530,
+        "seconds": 8.922,
+        "validation": {
+          "foreground": 23.098478781454357,
+          "full": 28.98350326668017,
+          "iou": 0.9911376574774513
+        }
+      },
+      {
+        "step": 2002,
+        "points": 4198,
+        "seconds": 11.854,
+        "validation": {
+          "foreground": 23.436529352344177,
+          "full": 29.325563502510267,
+          "iou": 0.9924014670782834
+        }
+      },
+      {
+        "step": 2502,
+        "points": 4992,
+        "seconds": 14.973,
+        "validation": {
+          "foreground": 23.914215772186026,
+          "full": 29.795199140135185,
+          "iou": 0.9935730240374078
+        }
+      },
+      {
+        "step": 3001,
+        "points": 5937,
+        "seconds": 18.315,
+        "validation": {
+          "foreground": 23.780116269583043,
+          "full": 29.66695743998372,
+          "iou": 0.9933794298436137
+        }
+      },
+      {
+        "step": 3501,
+        "points": 7060,
+        "seconds": 21.891,
+        "validation": {
+          "foreground": 23.72494696459138,
+          "full": 29.604372842788184,
+          "iou": 0.9938721657339684
+        }
+      },
+      {
+        "step": 4000,
+        "points": 8396,
+        "seconds": 25.663,
+        "validation": {
+          "foreground": 24.483395237708905,
+          "full": 30.358518959199387,
+          "iou": 0.9939443159444759
+        }
+      },
+      {
+        "step": 4511,
+        "points": 9984,
+        "seconds": 29.796,
+        "validation": {
+          "foreground": 24.431097509298898,
+          "full": 30.307352159582805,
+          "iou": 0.9941815409971072
+        }
+      },
+      {
+        "step": 5003,
+        "points": 9984,
+        "seconds": 33.786,
+        "validation": {
+          "foreground": 24.470177886186665,
+          "full": 30.346087426420556,
+          "iou": 0.9942070979266724
+        }
+      },
+      {
+        "step": 5507,
+        "points": 9984,
+        "seconds": 37.916,
+        "validation": {
+          "foreground": 24.66041575856841,
+          "full": 30.53302859116475,
+          "iou": 0.9943026193146977
+        }
+      },
+      {
+        "step": 6000,
+        "points": 9984,
+        "seconds": 41.954,
+        "validation": {
+          "foreground": 24.54193413743253,
+          "full": 30.416831799524058,
+          "iou": 0.9941221259161965
+        }
+      }
+    ],
+    "encodingSeconds": 0.088,
+    "optimizationSeconds": 41.954,
+    "referencesLost": 0,
+    "postBytes": 204493,
+    "compressedValidation": {
+      "foreground": 24.542313111285456,
+      "full": 30.417426831238483,
+      "iou": 0.9941199226878856
+    }
+  },
+  "stone-small": {
+    "scene": "Stone",
+    "trainingViews": 47,
+    "width": 512,
+    "height": 288,
+    "steps": 4800,
+    "budget": 2560,
+    "seed": 42,
+    "directional": true,
+    "isotropic": false,
+    "initial": 640,
+    "adapter": "apple metal-3",
+    "node": "v26.15.0",
+    "history": [
+      {
+        "step": 0,
+        "points": 640,
+        "seconds": 0,
+        "validation": {
+          "foreground": 18.419118902111798,
+          "full": 24.026891516551093,
+          "iou": 0.7332581274348661
+        }
+      },
+      {
+        "step": 408,
+        "points": 640,
+        "seconds": 5.793,
+        "validation": {
+          "foreground": 20.228100734633436,
+          "full": 26.117994601455212,
+          "iou": 0.978915396063131
+        }
+      },
+      {
+        "step": 804,
+        "points": 640,
+        "seconds": 8.999,
+        "validation": {
+          "foreground": 20.0945041437753,
+          "full": 25.989485493757883,
+          "iou": 0.9833799304860324
+        }
+      },
+      {
+        "step": 1200,
+        "points": 905,
+        "seconds": 12.037,
+        "validation": {
+          "foreground": 21.182162565145898,
+          "full": 27.077754521033977,
+          "iou": 0.9867407095873055
+        }
+      },
+      {
+        "step": 1601,
+        "points": 1076,
+        "seconds": 15.176,
+        "validation": {
+          "foreground": 21.302791791555777,
+          "full": 27.199089974834067,
+          "iou": 0.9882392661704985
+        }
+      },
+      {
+        "step": 2004,
+        "points": 1280,
+        "seconds": 18.406,
+        "validation": {
+          "foreground": 22.083051918496963,
+          "full": 27.981962020538845,
+          "iou": 0.9887646220458528
+        }
+      },
+      {
+        "step": 2405,
+        "points": 1522,
+        "seconds": 21.76,
+        "validation": {
+          "foreground": 22.329047079439665,
+          "full": 28.221579346259805,
+          "iou": 0.9902821895076266
+        }
+      },
+      {
+        "step": 2808,
+        "points": 1810,
+        "seconds": 25.376,
+        "validation": {
+          "foreground": 22.929163686340814,
+          "full": 28.821029143212815,
+          "iou": 0.9905994071971548
+        }
+      },
+      {
+        "step": 3210,
+        "points": 2153,
+        "seconds": 29.065,
+        "validation": {
+          "foreground": 23.152764413628393,
+          "full": 29.04480623476613,
+          "iou": 0.9913665448194147
+        }
+      },
+      {
+        "step": 3611,
+        "points": 2560,
+        "seconds": 32.55,
+        "validation": {
+          "foreground": 23.20584302943115,
+          "full": 29.096823015483775,
+          "iou": 0.992194347056993
+        }
+      },
+      {
+        "step": 4007,
+        "points": 2560,
+        "seconds": 36.294,
+        "validation": {
+          "foreground": 23.337718705021818,
+          "full": 29.228081047961282,
+          "iou": 0.992059376897995
+        }
+      },
+      {
+        "step": 4403,
+        "points": 2560,
+        "seconds": 40.09,
+        "validation": {
+          "foreground": 23.429813009014975,
+          "full": 29.32170029974731,
+          "iou": 0.9922498472688454
+        }
+      },
+      {
+        "step": 4800,
+        "points": 2560,
+        "seconds": 43.781,
+        "validation": {
+          "foreground": 23.346079835326336,
+          "full": 29.237117943788032,
+          "iou": 0.9924858001138129
+        }
+      }
+    ],
+    "encodingSeconds": 0.031,
+    "optimizationSeconds": 43.781,
+    "referencesLost": 0,
+    "postBytes": 56013,
+    "compressedValidation": {
+      "foreground": 23.336153852038365,
+      "full": 29.227237600295343,
+      "iou": 0.992457022375108
+    }
+  },
+  "stone-control": {
+    "scene": "Stone",
+    "trainingViews": 47,
+    "width": 512,
+    "height": 288,
+    "steps": 4800,
+    "budget": 32768,
+    "seed": 42,
+    "directional": true,
+    "isotropic": false,
+    "initial": 8192,
+    "adapter": "apple metal-3",
+    "node": "v26.15.0",
+    "history": [
+      {
+        "step": 0,
+        "points": 8192,
+        "seconds": 0,
+        "validation": {
+          "foreground": 19.237275240724355,
+          "full": 24.976781670536898,
+          "iou": 0.8954226455601143
+        }
+      },
+      {
+        "step": 408,
+        "points": 8192,
+        "seconds": 3.072,
+        "validation": {
+          "foreground": 22.952741256820293,
+          "full": 28.826977142538393,
+          "iou": 0.9895238758867914
+        }
+      },
+      {
+        "step": 804,
+        "points": 8192,
+        "seconds": 5.781,
+        "validation": {
+          "foreground": 22.6135305129386,
+          "full": 28.494186706290606,
+          "iou": 0.9912577048722637
+        }
+      },
+      {
+        "step": 1200,
+        "points": 11585,
+        "seconds": 8.525,
+        "validation": {
+          "foreground": 23.726960744439612,
+          "full": 29.60905911938782,
+          "iou": 0.9928307585119294
+        }
+      },
+      {
+        "step": 1601,
+        "points": 13777,
+        "seconds": 11.467,
+        "validation": {
+          "foreground": 23.4595100094332,
+          "full": 29.351109028663263,
+          "iou": 0.993581713010571
+        }
+      },
+      {
+        "step": 2004,
+        "points": 16384,
+        "seconds": 14.561,
+        "validation": {
+          "foreground": 24.153023798825814,
+          "full": 30.040052044647293,
+          "iou": 0.9938272310939773
+        }
+      },
+      {
+        "step": 2405,
+        "points": 19484,
+        "seconds": 17.886,
+        "validation": {
+          "foreground": 24.27074771575148,
+          "full": 30.144311665953627,
+          "iou": 0.9940628857145412
+        }
+      },
+      {
+        "step": 2808,
+        "points": 23170,
+        "seconds": 21.52,
+        "validation": {
+          "foreground": 24.798733195002857,
+          "full": 30.667349008476123,
+          "iou": 0.9941411724931554
+        }
+      },
+      {
+        "step": 3210,
+        "points": 27554,
+        "seconds": 25.4,
+        "validation": {
+          "foreground": 24.8966968005946,
+          "full": 30.762613266044593,
+          "iou": 0.9943959514506764
+        }
+      },
+      {
+        "step": 3611,
+        "points": 32768,
+        "seconds": 29.594,
+        "validation": {
+          "foreground": 24.88447795097365,
+          "full": 30.746184515558664,
+          "iou": 0.9942830625857652
+        }
+      },
+      {
+        "step": 4007,
+        "points": 32768,
+        "seconds": 33.765,
+        "validation": {
+          "foreground": 25.08882201246101,
+          "full": 30.94894177580888,
+          "iou": 0.9942698766552259
+        }
+      },
+      {
+        "step": 4403,
+        "points": 32768,
+        "seconds": 37.984,
+        "validation": {
+          "foreground": 25.04460623689269,
+          "full": 30.9044980594264,
+          "iou": 0.9942938835250369
+        }
+      },
+      {
+        "step": 4800,
+        "points": 32768,
+        "seconds": 42.213,
+        "validation": {
+          "foreground": 24.964312142826895,
+          "full": 30.823213110295132,
+          "iou": 0.9943289160615221
+        }
+      }
+    ],
+    "encodingSeconds": 0.297,
+    "optimizationSeconds": 42.213,
+    "referencesLost": 0,
+    "postBytes": 660173,
+    "compressedValidation": {
+      "foreground": 24.966369383043627,
+      "full": 30.825624171263602,
+      "iou": 0.9943461347818171
+    }
+  },
+  "stone-flat": {
+    "scene": "Stone",
+    "trainingViews": 47,
+    "width": 512,
+    "height": 288,
+    "steps": 4800,
+    "budget": 32768,
+    "seed": 42,
+    "directional": false,
+    "isotropic": false,
+    "initial": 8192,
+    "adapter": "apple metal-3",
+    "node": "v26.15.0",
+    "history": [
+      {
+        "step": 0,
+        "points": 8192,
+        "seconds": 0,
+        "validation": {
+          "foreground": 19.237275240724355,
+          "full": 24.976781670536898,
+          "iou": 0.8954226455601143
+        }
+      },
+      {
+        "step": 408,
+        "points": 8192,
+        "seconds": 3.126,
+        "validation": {
+          "foreground": 21.252399189788978,
+          "full": 27.13496008464472,
+          "iou": 0.9884377167727729
+        }
+      },
+      {
+        "step": 804,
+        "points": 8192,
+        "seconds": 5.937,
+        "validation": {
+          "foreground": 21.568985131209775,
+          "full": 27.448152679049752,
+          "iou": 0.9900878054284732
+        }
+      },
+      {
+        "step": 1200,
+        "points": 11585,
+        "seconds": 8.868,
+        "validation": {
+          "foreground": 22.622242912714167,
+          "full": 28.49644370424336,
+          "iou": 0.9921486981490458
+        }
+      },
+      {
+        "step": 1601,
+        "points": 13777,
+        "seconds": 12.105,
+        "validation": {
+          "foreground": 22.1576477319424,
+          "full": 28.045060316257317,
+          "iou": 0.9931490578476856
+        }
+      },
+      {
+        "step": 2004,
+        "points": 16384,
+        "seconds": 15.615,
+        "validation": {
+          "foreground": 23.189684320895406,
+          "full": 29.06799423191444,
+          "iou": 0.9935235555108286
+        }
+      },
+      {
+        "step": 2405,
+        "points": 19484,
+        "seconds": 19.491,
+        "validation": {
+          "foreground": 23.332423923969554,
+          "full": 29.200452177746552,
+          "iou": 0.993942084588149
+        }
+      },
+      {
+        "step": 2808,
+        "points": 23170,
+        "seconds": 23.803,
+        "validation": {
+          "foreground": 23.991871023874413,
+          "full": 29.851689509058378,
+          "iou": 0.9937034804345305
+        }
+      },
+      {
+        "step": 3210,
+        "points": 27554,
+        "seconds": 28.455,
+        "validation": {
+          "foreground": 24.188648454565477,
+          "full": 30.047192444752714,
+          "iou": 0.9941099036676843
+        }
+      },
+      {
+        "step": 3611,
+        "points": 32768,
+        "seconds": 33.488,
+        "validation": {
+          "foreground": 24.155987209519154,
+          "full": 30.009923674062264,
+          "iou": 0.9941210978256935
+        }
+      },
+      {
+        "step": 4007,
+        "points": 32768,
+        "seconds": 38.512,
+        "validation": {
+          "foreground": 24.376898124819665,
+          "full": 30.233709104897002,
+          "iou": 0.9939684319136163
+        }
+      },
+      {
+        "step": 4403,
+        "points": 32768,
+        "seconds": 43.609,
+        "validation": {
+          "foreground": 24.411024131984032,
+          "full": 30.263713526899295,
+          "iou": 0.994088992648237
+        }
+      },
+      {
+        "step": 4800,
+        "points": 32768,
+        "seconds": 48.743,
+        "validation": {
+          "foreground": 24.328445664285237,
+          "full": 30.18020136637739,
+          "iou": 0.9942015589130926
+        }
+      }
+    ],
+    "encodingSeconds": 0.008,
+    "optimizationSeconds": 48.743,
+    "referencesLost": 0,
+    "postBytes": 557261,
+    "compressedValidation": {
+      "foreground": 24.32997556114165,
+      "full": 30.181593040005165,
+      "iou": 0.9941712362783074
+    }
+  },
+  "stone-iso": {
+    "scene": "Stone",
+    "trainingViews": 47,
+    "width": 512,
+    "height": 288,
+    "steps": 4800,
+    "budget": 32768,
+    "seed": 42,
+    "directional": true,
+    "isotropic": true,
+    "initial": 8192,
+    "adapter": "apple metal-3",
+    "node": "v26.15.0",
+    "history": [
+      {
+        "step": 0,
+        "points": 8192,
+        "seconds": 0,
+        "validation": {
+          "foreground": 19.237275240724355,
+          "full": 24.976781670536898,
+          "iou": 0.8954226455601143
+        }
+      },
+      {
+        "step": 408,
+        "points": 8192,
+        "seconds": 4.378,
+        "validation": {
+          "foreground": 22.805207995786848,
+          "full": 28.67375056294966,
+          "iou": 0.9889140640017607
+        }
+      },
+      {
+        "step": 804,
+        "points": 8192,
+        "seconds": 8.128,
+        "validation": {
+          "foreground": 22.3932242466169,
+          "full": 28.274256707725687,
+          "iou": 0.9907671739211215
+        }
+      },
+      {
+        "step": 1200,
+        "points": 11585,
+        "seconds": 12.19,
+        "validation": {
+          "foreground": 23.295311118953787,
+          "full": 29.17374141353253,
+          "iou": 0.9918554224034537
+        }
+      },
+      {
+        "step": 1601,
+        "points": 13777,
+        "seconds": 17.926,
+        "validation": {
+          "foreground": 23.016137426591083,
+          "full": 28.908045712536843,
+          "iou": 0.9929070964124854
+        }
+      },
+      {
+        "step": 2004,
+        "points": 16384,
+        "seconds": 23.586,
+        "validation": {
+          "foreground": 23.535335771365492,
+          "full": 29.425081189304876,
+          "iou": 0.993217535187633
+        }
+      },
+      {
+        "step": 2405,
+        "points": 19484,
+        "seconds": 28.932,
+        "validation": {
+          "foreground": 23.74600316659131,
+          "full": 29.624990689576,
+          "iou": 0.9934783375722606
+        }
+      },
+      {
+        "step": 2808,
+        "points": 23170,
+        "seconds": 32.958,
+        "validation": {
+          "foreground": 24.079844347794054,
+          "full": 29.955742654642933,
+          "iou": 0.9934215552652347
+        }
+      },
+      {
+        "step": 3210,
+        "points": 27554,
+        "seconds": 36.994,
+        "validation": {
+          "foreground": 24.10677406909275,
+          "full": 29.98388893241065,
+          "iou": 0.9937495536971213
+        }
+      },
+      {
+        "step": 3611,
+        "points": 32768,
+        "seconds": 41.26,
+        "validation": {
+          "foreground": 24.018691094007306,
+          "full": 29.89390983013722,
+          "iou": 0.9936911025617895
+        }
+      },
+      {
+        "step": 4007,
+        "points": 32768,
+        "seconds": 45.496,
+        "validation": {
+          "foreground": 24.129641383821717,
+          "full": 30.00486764475565,
+          "iou": 0.9937127236528274
+        }
+      },
+      {
+        "step": 4403,
+        "points": 32768,
+        "seconds": 49.769,
+        "validation": {
+          "foreground": 24.12972802078767,
+          "full": 30.005109463596543,
+          "iou": 0.9936916675957517
+        }
+      },
+      {
+        "step": 4800,
+        "points": 32768,
+        "seconds": 54.152,
+        "validation": {
+          "foreground": 24.00143969118251,
+          "full": 29.87618606614662,
+          "iou": 0.9937529002996728
+        }
+      }
+    ],
+    "encodingSeconds": 0.37,
+    "optimizationSeconds": 54.152,
+    "referencesLost": 0,
+    "postBytes": 660173,
+    "compressedValidation": {
+      "foreground": 24.000002347785312,
+      "full": 29.87524594988246,
+      "iou": 0.9937734058325424
+    }
+  }
+}
