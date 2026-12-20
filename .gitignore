@@ -13,3 +13,4 @@ dist/
 *.posttrain
 
 !docs/examples/*.posttrain
+!research/heldout/*-test.posttrain

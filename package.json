@@ -13,7 +13,8 @@
     "train": "node bin/train.mjs",
     "serve": "python3 -m http.server 8090 --directory docs --bind 127.0.0.1",
     "build": "node bin/build.mjs",
-    "format:check": "prettier --check 'bin/*.mjs' 'docs/{engine,desk}/*.mjs' 'tests/*.mjs' 'research/*.mjs' 'card/*.mjs' docs/index.html docs/desk/style.css"
+    "format:check": "prettier --check 'bin/*.mjs' 'docs/{engine,desk}/*.mjs' 'tests/*.mjs' 'research/*.mjs' 'card/*.mjs' docs/index.html docs/desk/style.css",
+    "replay": "node research/replay.mjs"
   },
   "dependencies": {
     "webgpu": "0.6.2"

@@ -36,6 +36,8 @@ export function screen(m, cam) {
     cy: (fy * Y) / Z + cy,
     z: Z,
     cov: [c / det, -b / det, a / det],
+    rx: 3.5 * Math.sqrt(a),
+    ry: 3.5 * Math.sqrt(c),
     opacity: 1 / (1 + Math.exp(-m[3])),
     rgb: colors(m, cam),
   }
@@ -53,12 +55,17 @@ export function scalarRender(model, cam, width, height) {
     cy,
     z,
     cov: [a, b, c],
+    rx,
+    ry,
     opacity,
     rgb,
   } of layers) {
     if (z <= 0.05) continue
-    for (let y = 0; y < height; y++)
-      for (let x = 0; x < width; x++) {
+    // A conservative rectangular bound keeps full-size CPU replay practical.
+    const hi = Math.min(width, Math.ceil(cx + rx))
+    const end = Math.min(height, Math.ceil(cy + ry))
+    for (let y = Math.max(0, Math.floor(cy - ry)); y < end; y++)
+      for (let x = Math.max(0, Math.floor(cx - rx)); x < hi; x++) {
         const u = x + 0.5 - cx,
           v = y + 0.5 - cy
         const r2 = a * u * u + 2 * b * u * v + c * v * v
