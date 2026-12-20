@@ -83,6 +83,16 @@ test("A postcard preserves geometry and color across 1,000 random rotations", ()
     for (let j = 16; j < S; j++) assert.ok(Math.abs(out[i + j] - raw[i + j]) < 0.00002)
   }
 })
+test("Opening angles survive a round trip, count toward the budget and stay bounded", () => {
+  const opening = { ...meta, start: [-2.68, 0.13, 1.16] }
+  const count = byteBudget(100000, template, opening, false)
+  const card = encode(models(count), opening)
+  assert.deepEqual(decode(card).meta, opening)
+  assert.ok(cardSize(template, card.length) <= 100000)
+  assert.ok(count < byteBudget(100000, template, meta, false))
+  for (const start of [null, {}, [1, 2], [Infinity, 1, 1], [1, 2, 1], [0, 1, -1], [0, 0, "1"]])
+    assert.throws(() => encode(models(2), { ...meta, start }), /opening view/)
+})
 test("Quaternion signs encode identically, and a constant axis round-trips", () => {
   const raw = models(17)
   const a = encode(raw)

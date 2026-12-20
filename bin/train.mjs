@@ -14,6 +14,7 @@ Writes scene.html, scene.post and scene.json (training history).
   --points N      Explicit Gaussian budget instead of --max-kb (default 32768)
   --steps N       Optimizer updates (default 4800)
   --seed N        Shuffle seed (default 42)
+  --view A,B,Z    Opening yaw, pitch in degrees and zoom, e.g. --view=45,8,1
   --isotropic     Tie all three axis lengths
   --flat          Disable view-dependent color
   --force         Replace existing outputs
@@ -29,6 +30,7 @@ const { values, positionals } = parseArgs({
     points: string,
     steps: string,
     seed: string,
+    view: string,
     isotropic: flag,
     flat: flag,
     force: flag,
@@ -66,6 +68,20 @@ async function main() {
     isotropic: !!values.isotropic,
   }
   const pack = await loadPack(positionals[0])
+  if (values.view !== undefined) {
+    const fields = values.view.split(",")
+    const [yaw, pitch, zoom] = fields.map(Number)
+    if (
+      fields.length !== 3 ||
+      fields.some((x) => !x.trim() || !Number.isFinite(Number(x))) ||
+      Math.abs(yaw) > 360 ||
+      Math.abs(pitch) > 84 ||
+      zoom < 0.52 ||
+      zoom > 2.65
+    )
+      throw new Error("Use --view=yaw,pitch,zoom with angles in ±360°, ±84° and zoom 0.52–2.65")
+    pack.meta.start = [(yaw * Math.PI) / 180, (pitch * Math.PI) / 180, zoom]
+  }
   const shell = await readFile(new URL("../docs/assets/shell.html", import.meta.url), "utf8")
   if (values["max-kb"] !== undefined && values.points !== undefined)
     throw new Error("Choose --points or --max-kb")
@@ -88,6 +104,7 @@ async function main() {
     ),
   )
   const html = postcard(shell, post)
+  if (pack.meta.start) report.start = pack.meta.start
   report.htmlBytes = Buffer.byteLength(html)
   if (limit && report.htmlBytes > limit) throw new Error("Unexpected byte budget overrun")
   const flag = values.force ? "w" : "wx"

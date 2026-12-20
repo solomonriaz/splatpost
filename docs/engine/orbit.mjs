@@ -48,13 +48,13 @@ export function bounds(raw) {
 export class Orbit {
   constructor(
     canvas,
-    { onChange = () => {}, onError = () => {}, spin = false, yaw = 0.51, pitch = 0.13 } = {},
+    { onChange = () => {}, onError = () => {}, spin = false, yaw = 0.51, pitch = 0.13, zoom = 1 } = {},
   ) {
     this.el = canvas
     this.viewer = new Viewer(canvas)
     this.onChange = onChange
     this.onError = onError
-    this.home = { yaw, pitch, zoom: 1, pivot: [0, 0, 0], radius: 1 }
+    this.home = { yaw, pitch, zoom, pivot: [0, 0, 0], radius: 1 }
     this.pose = { ...this.home }
     this.shape = 1
     this.mode = 0

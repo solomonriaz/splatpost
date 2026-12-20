@@ -1,6 +1,7 @@
 """Exercise the real gallery, downloads, browser training and the offline viewer."""
 
 import argparse
+import base64
 import json
 import re
 from pathlib import Path
@@ -167,10 +168,17 @@ def training(page, directory, browser, errors, own=None, studio=False):
     expect(q("#phase")).to_have_text("Trained", timeout=180000)
     assert q("#progress").evaluate("p=>p.max===800&&p.value===800")
     render_hash(page, "#live")
+    for key in ("Home", "ArrowRight", "ArrowUp", "="):
+        q("#live").press(key)
     with page.expect_download(timeout=20000) as dl:
         q("#save-fit").click()
     target = directory / "fresh.html"
     dl.value.save_as(target)
+    encoded = target.read_text().split('id="data">', 1)[1].split("<", 1)[0]
+    binary = base64.b64decode(encoded, validate=True)
+    length = int.from_bytes(binary[12:16], "little")
+    meta = json.loads(binary[40 : 40 + length])
+    assert meta["start"] == [0.38, 0.23, 1.14]
     offline(browser, target, errors, small=True)
     page.bring_to_front()
     print(

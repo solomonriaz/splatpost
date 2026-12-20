@@ -211,10 +211,10 @@ async function play() {
     if (job !== ref) return
     if (ref.training.step === ref.training.steps) {
       setStage("done")
-      say("Training complete. Export a self-contained HTML file to keep your result.")
+      say("Training complete. Set the opening view by dragging and zooming, then export.")
     } else {
       setStage("paused")
-      say("Paused. Resume from this step or export the current model.")
+      say("Paused. Resume training or export with the current opening view.")
     }
   } catch (e) {
     if (job === ref) problem(e)
@@ -254,13 +254,17 @@ async function download() {
   let worker
   try {
     const model = lastRaw.slice()
+    const { yaw, pitch, zoom } = orbit.pose
+    const start = [Math.atan2(Math.sin(yaw), Math.cos(yaw)), pitch, zoom].map((x) =>
+      Number(x.toFixed(5)),
+    )
     const shell = await template()
     const html = await new Promise((resolve, reject) => {
       worker = new Worker(new URL("./write.mjs", import.meta.url), { type: "module" })
       worker.onerror = (e) => reject(new Error(e.message || "Cannot start encoder"))
       worker.onmessage = (e) => (e.data.error ? reject(new Error(e.data.error)) : resolve(e.data.html))
       worker.postMessage(
-        { model, metadata: { name: loaded.meta.name, credit: loaded.meta.credit }, shell },
+        { model, metadata: { name: loaded.meta.name, credit: loaded.meta.credit, start }, shell },
         [model.buffer],
       )
     })

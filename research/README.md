@@ -90,10 +90,11 @@ You can discard all the calibration files and exercise the ordinary importer on 
 
 ```sh
 python research/unposed.py
-node bin/train.mjs work/unposed.posttrain --max-kb 100 --steps 1600 --out work/unposed
+node bin/train.mjs work/unposed.posttrain --points 32768 --steps 8000 \
+  --view=144,7,1 --out work/Splatpost-unposed
 ```
 
-The first script copies only those training images into a temporary directory. It uses the pinhole option because the input images are already corrected. Two CPU runs each registered 47/47 cameras and reported 0.294 px mean reprojection error at the 1,680×946 matching resolution. Their sparse reconstructions contained 10,397 and 10,404 tracks. Matching and bundle adjustment can vary between runs. This diagnostic measures feature alignment. The appearance benchmark above uses the supplied cameras.
+The first script copies only those training images into a temporary directory. It uses the pinhole option because the input images are already corrected. Two CPU runs each registered 47/47 cameras and reported 0.294 px mean reprojection error at the 1,680×946 matching resolution. Their sparse reconstructions contained 10,397 and 10,404 tracks. Matching and bundle adjustment can vary between runs. The [extra postcard](https://github.com/solomonriaz/splatpost/releases/download/v1.0.0/Splatpost-unposed.html) comes from the 10,404-track run. This diagnostic measures feature alignment. The appearance benchmark above uses the supplied cameras.
 
 ## Publishing updated artifacts
 

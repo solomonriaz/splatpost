@@ -14,9 +14,9 @@ For each subject, Splatpost learns a collection of oriented, translucent 3D Gaus
 
 | Complete file limit | Gaussians | Buddha Head · real photos | Flight Helmet · Cycles renders |
 | --- | ---: | ---: | ---: |
-| 100 kB | 2,560 | [94,955 bytes](https://solomonriaz.github.io/splatpost/#gallery?scene=stone&size=small) · 23.54 dB | [94,887 bytes](https://solomonriaz.github.io/splatpost/#gallery?scene=flight&size=small) · 22.26 dB |
-| 300 kB | 9,984 | [292,931 bytes](https://solomonriaz.github.io/splatpost/#gallery?scene=stone&size=medium) · 24.47 dB | [292,863 bytes](https://solomonriaz.github.io/splatpost/#gallery?scene=flight&size=medium) · 24.46 dB |
-| 1 MB | 32,768 | [900,503 bytes](https://solomonriaz.github.io/splatpost/#gallery?scene=stone&size=studio) · 24.96 dB | [900,435 bytes](https://solomonriaz.github.io/splatpost/#gallery?scene=flight&size=studio) · 25.82 dB |
+| 100 kB | 2,560 | [95,214 bytes](https://solomonriaz.github.io/splatpost/#gallery?scene=stone&size=small) · 23.54 dB | [95,146 bytes](https://solomonriaz.github.io/splatpost/#gallery?scene=flight&size=small) · 22.26 dB |
+| 300 kB | 9,984 | [293,190 bytes](https://solomonriaz.github.io/splatpost/#gallery?scene=stone&size=medium) · 24.47 dB | [293,122 bytes](https://solomonriaz.github.io/splatpost/#gallery?scene=flight&size=medium) · 24.46 dB |
+| 1 MB | 32,768 | [900,762 bytes](https://solomonriaz.github.io/splatpost/#gallery?scene=stone&size=studio) · 24.96 dB | [900,694 bytes](https://solomonriaz.github.io/splatpost/#gallery?scene=flight&size=studio) · 25.82 dB |
 
 Scores are mean foreground PSNR on 14 withheld photos and 24 withheld renders, respectively. Higher is better. Each row is a separate training run with its own point count and step budget.
 
@@ -45,7 +45,7 @@ Requires Node.js 22 or later. Works offline after cloning, with no package insta
 
 ## Make one
 
-**In a browser** — Open [Train a scene](https://solomonriaz.github.io/splatpost/#train) on a WebGPU-capable device. Choose an example, start a fit and export your own HTML. The optimizer runs locally and can be paused. The gallery and exported cards only need WebGL 2.
+**In a browser** — Open [Train a scene](https://solomonriaz.github.io/splatpost/#train) on a WebGPU-capable device. Choose an example and start a fit. Drag and zoom to frame your opening shot, then export your own HTML. The optimizer runs locally and can be paused. The gallery and exported cards only need WebGL 2.
 
 **At the command line** — From the clone above, use a WebGPU-capable computer and run
 
@@ -57,6 +57,8 @@ node bin/train.mjs docs/examples/stone.posttrain --max-kb 100 --steps 1600 --out
 Open `work/first.html`. The neighboring `.post` holds the binary scene and `.json` records the run. A short fit is a quick check. Use the [study commands](research/README.md) to repeat the table.
 
 **With your photos** — The [capture guide](CAPTURE.md) covers ordinary photos, manual masks and posed RGBA images. Python prepares a `.posttrain` file using local camera recovery and silhouette carving. Open it in the browser or pass it to the same CLI. A training pack contains source pixels. Share the exported postcard after reviewing it.
+
+**Can it start with just the photos?** In a separate [camera recovery test](research/README.md#separate-camera-recovery-check), the importer registered 47 of 47 training images with 0.294 px mean reprojection error. [Download that reconstruction](https://github.com/solomonriaz/splatpost/releases/download/v1.0.0/Splatpost-unposed.html) to inspect the result without supplied poses.
 
 ## Inside the implementation
 

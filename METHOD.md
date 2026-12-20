@@ -63,7 +63,7 @@ For a selected Gaussian with largest standard deviation $\sigma$, displace the t
 
 ## 5. Fit the entire viewer into the file limit
 
-[The binary codec](docs/engine/codec.mjs) uses little-endian fields. A 40-byte header contains `SPOST001`, a uint16 count, uint16 flags, uint32 metadata length and six float32 bounding-box coordinates. The UTF-8 JSON title and credits follow the header. Directional models then store three dictionaries with 256 signed 16-bit RGB triplets each, 4,608 bytes total.
+[The binary codec](docs/engine/codec.mjs) uses little-endian fields. A 40-byte header contains `SPOST001`, a uint16 count, uint16 flags, uint32 metadata length and six float32 bounding-box coordinates. The UTF-8 JSON title and credits follow the header. A custom opening view adds a validated `start` array of yaw and pitch in radians and a zoom factor. Directional models then store three dictionaries with 256 signed 16-bit RGB triplets each, 4,608 bytes total.
 
 | Per Gaussian | Bytes | Encoding |
 | --- | ---: | --- |

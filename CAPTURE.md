@@ -85,7 +85,7 @@ Intrinsics use original image pixels. `camera_angle_x` in radians can replace `f
 
 ## 4. Fit and export
 
-In the [browser trainer](https://solomonriaz.github.io/splatpost/#train), open the `.posttrain` file. Start with Quick, orbit the fitted scene and inspect the result before a longer Studio fit. **Export HTML** saves a self-contained viewer. You can also run a local copy of the site with `npm run serve` and open [localhost](http://127.0.0.1:8090/).
+In the [browser trainer](https://solomonriaz.github.io/splatpost/#train), open the `.posttrain` file. Start with Quick, orbit the fitted scene and inspect the result before a longer Studio fit. After pausing or finishing, drag and zoom to set your opening angle. **Export HTML** saves a self-contained viewer that starts from that view. You can also run a local copy of the site with `npm run serve` and open [localhost](http://127.0.0.1:8090/).
 
 For an exact file ceiling, use Node.js 22+ with a WebGPU adapter.
 
@@ -94,7 +94,7 @@ npm ci
 node bin/train.mjs work/owl.posttrain --steps 4800 --max-kb 300 --out work/owl
 ```
 
-The CLI produces `work/owl.html`, `work/owl.post` and `work/owl.json`. A kB means 1,000 bytes. Use `--points 32768` to specify a count directly. The two budget options are mutually exclusive. The CLI will refuse to overwrite outputs without `--force`.
+The CLI produces `work/owl.html`, `work/owl.post` and `work/owl.json`. A kB means 1,000 bytes. Use `--points 32768` to specify a count directly. The two budget options are mutually exclusive. The first registered view defines the front of an unposed scan. To start at a different angle, add `--view=180,8,1` (yaw and pitch in degrees, then zoom). This opening view counts toward the byte budget. The home button returns to it. The CLI will refuse to overwrite outputs without `--force`.
 
 ## Troubleshooting
 

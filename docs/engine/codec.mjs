@@ -18,7 +18,19 @@ function metadata(meta) {
       credit.length <= 2048,
     "invalid metadata",
   )
-  return { name, credit }
+  const start = meta?.start
+  if (start === undefined) return { name, credit }
+  fail(
+    Array.isArray(start) &&
+      start.length === 3 &&
+      start.every(Number.isFinite) &&
+      Math.abs(start[0]) <= 2 * Math.PI &&
+      Math.abs(start[1]) <= 1.48 &&
+      start[2] >= 0.52 &&
+      start[2] <= 2.65,
+    "invalid opening view",
+  )
+  return { name, credit, start }
 }
 
 function packQuaternion(m, i) {

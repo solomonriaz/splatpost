@@ -16,7 +16,11 @@ try {
     $("toggle").setAttribute("d", orb.spin ? "M8 5v14M16 5v14" : "M7 5l11 7-11 7z")
     $("play").setAttribute("aria-pressed", orb.spin)
   }
+  const [yaw, pitch, zoom] = meta.start ?? []
   const orb = new Orbit($("scene"), {
+    yaw,
+    pitch,
+    zoom,
     spin: !matchMedia("(prefers-reduced-motion: reduce)").matches,
     onChange: sync,
     onError: say,
