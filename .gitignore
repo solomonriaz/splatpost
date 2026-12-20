@@ -1,0 +1,15 @@
+work/
+.venv/
+node_modules/
+__pycache__/
+*.egg-info/
+dist/
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.log
+.env
+*.posttrain
+
+!docs/examples/*.posttrain

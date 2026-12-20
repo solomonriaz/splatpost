@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.post binary
+*.posttrain binary
+*.woff2 binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.mp4 binary
+*.gif binary
+docs/assets/shell.html linguist-generated=true
