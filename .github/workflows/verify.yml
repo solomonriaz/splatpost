@@ -1,0 +1,63 @@
+name: Verify
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Re-render all six models on CPU
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - run: node research/replay.mjs
+
+  engineering:
+    name: Capture, derivatives and browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Install and verify the packaged viewer
+        run: |
+          npm ci
+          npm run format:check
+          node bin/build.mjs --check
+      - name: Build the Python package and exercise capture
+        run: |
+          python -m pip install ".[photos,test,browser]" build
+          python -m build
+          ruff check src tests research
+          ruff format --check src tests research
+          python -m pytest -q
+          splatpost photos --help
+      - name: Install Chromium with software Vulkan
+        run: python -m playwright install --only-shell --with-deps chromium
+      - name: Test the codec, WebGPU forward pass and all derivatives
+        run: |
+          icd=$(find "$HOME/.cache/ms-playwright" -name vk_swiftshader_icd.json -print -quit)
+          test -f "$icd"
+          export VK_ICD_FILENAMES="$icd" XDG_RUNTIME_DIR="$RUNNER_TEMP"
+          npm test
+      - name: Check all 114 WebGL comparisons and six offline downloads
+        run: |
+          python -m http.server 8090 --bind 127.0.0.1 --directory docs > "$RUNNER_TEMP/gallery.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -sf --retry 5 --retry-connrefused -o /dev/null http://127.0.0.1:8090/
+          python tests/check_site.py --skip-training

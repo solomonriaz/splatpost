@@ -12,5 +12,7 @@ dist/
 .env
 *.posttrain
 
-!docs/examples/*.posttrain
-!research/heldout/*-test.posttrain
+!docs/examples/flight.posttrain
+!docs/examples/stone.posttrain
+!research/heldout/flight-test.posttrain
+!research/heldout/stone-test.posttrain
